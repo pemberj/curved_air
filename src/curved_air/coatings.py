@@ -423,21 +423,6 @@ class ReflectanceResult:
     retardance_deg: NDArray[np.floating]  # arg(rp) - arg(rs), wrapped to (-180, 180]
 
 
-def _admittance_index(
-    material: ComplexIndexMaterial,
-    wl: ArrayQuantity,
-) -> NDArray[np.complexfloating]:
-    """
-    Complex index of `material` at `wl` in the thin-film (Macleod) convention N = n - ik.
-
-    Note the sign: ComplexIndexMaterial.refractive_index() returns n + ik, which is
-    the opposite convention to the one the characteristic-matrix maths below uses.
-    """
-    n = np.broadcast_to(np.asarray(material.n(wl), dtype=float), wl.shape)
-    k = np.broadcast_to(np.abs(np.asarray(material.k(wl), dtype=float)), wl.shape)
-    return n - 1j * k
-
-
 def thin_film_reflectance(
     wls: ScalarQuantity | ArrayQuantity,
     aoi: ScalarQuantity | ArrayQuantity,
