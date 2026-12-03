@@ -83,6 +83,20 @@ class Shape(ABC):
         ...
 
 
+class NullShape(Shape):
+    """
+    A shape that contains no points. This is useful as a zero-effect stand-in where a
+    computation explicitly expects a different between two shapes
+    """
+
+    def contains(self, x: ArrayQuantity, y: ArrayQuantity) -> BoolArray:
+        return np.zeros(np.broadcast(x, y).shape, dtype=bool)
+
+    @property
+    def max_radius(self) -> ScalarQuantity:
+        return 0 * u.m
+
+
 @dataclass
 class Circle(Shape):
     diameter: ScalarQuantity
