@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import numpy as np
+import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
@@ -20,7 +21,7 @@ from curved_air.geometry import (
     HEX_FACTOR,
     Circle,
     NullShape,
-    Rectangle,  # noqa: F401
+    Rectangle,
     RegularPolygon,
     Shape,
 )
@@ -44,6 +45,13 @@ if TYPE_CHECKING:
 
 SCRIPT_PATH: Path = Path(__file__).parent
 DATA_PATH: Path = SCRIPT_PATH / ".." / ".." / "data"
+
+SUPPORT_EXTENT_COLUMN: str = "Extent"
+SUPPORT_WIDTH_COLUMN: str = "Width [mm]"
+SUPPORT_ANGLE_COLUMN: str = "Angle [deg]"
+SUPPORT_EXTENTS: list[str] = ["Radius", "Diameter"]
+DEFAULT_SUPPORT_WIDTH: ScalarQuantity = 20 * u.mm
+SUPPORT_LENGTH_FACTOR: float = 1.05  # Support length as a multiple of max radius
 
 
 st.set_page_config(
@@ -241,6 +249,23 @@ with settings_column:
                         / 2,
                     )
 
+                st_quantity_input(
+                    "Rotation angle",
+                    min_value=0.0,
+                    max_value=360.0,
+                    value=0.0,
+                    step=1.0,
+                    default_unit="deg",
+                    possible_units=["arcsec", "arcmin", "deg", "rad"],
+                    help="Rotation angle of secondary mirror (degrees)",
+                    key="secondary_rotation_angle",
+                )
+
+                secondary: Shape = secondary.rotate(
+                    st.session_state["rotation_angle"]
+                    + st.session_state["secondary_rotation_angle"]
+                )
+
             case _:
                 st.warning(
                     """Custom secondary mirror apertures are not yet supported. Please
@@ -250,7 +275,127 @@ with settings_column:
                 st.stop()
 
     with st.expander("Support structure", expanded=True):
-        ...
+        if "supports" not in st.session_state:
+            st.session_state["supports"] = pd.DataFrame(
+                {
+                    SUPPORT_EXTENT_COLUMN: pd.Series(dtype="str"),
+                    SUPPORT_WIDTH_COLUMN: pd.Series(dtype="float"),
+                    SUPPORT_ANGLE_COLUMN: pd.Series(dtype="float"),
+                }
+            )
+            # Bumped whenever the base table is replaced, giving the data editor a fresh
+            # key so that its stored edits (relative to the old base table) are dropped
+            st.session_state["supports_editor_version"] = 0
+
+        supports_table: pd.DataFrame = st.session_state["supports"]
+
+        if not supports_table.empty:
+            supports_table: pd.DataFrame = st.data_editor(
+                supports_table,
+                column_config={
+                    SUPPORT_EXTENT_COLUMN: st.column_config.SelectboxColumn(
+                        options=SUPPORT_EXTENTS,
+                        required=True,
+                        help=(
+                            """Radius supports run from the centre to just beyond the
+                            edge of the primary, diameter supports span the whole
+                            aperture."""
+                        ),
+                    ),
+                    SUPPORT_WIDTH_COLUMN: st.column_config.NumberColumn(
+                        min_value=0.0,
+                        step=1.0,
+                        format="%.4g",
+                        required=True,
+                        help="Width of the support",
+                    ),
+                    SUPPORT_ANGLE_COLUMN: st.column_config.NumberColumn(
+                        min_value=0.0,
+                        max_value=360.0,
+                        step=1.0,
+                        format="%.4g",
+                        required=True,
+                        help="Rotation angle, anticlockwise from the +x axis",
+                    ),
+                },
+                num_rows="delete",
+                hide_index=True,
+                width="stretch",
+                key=f"supports_editor_{st.session_state['supports_editor_version']}",
+            )
+
+        def add_support(current_table: pd.DataFrame) -> None:
+            """
+            Commit any edits made in the data editor, then append a new default support.
+            Default angles step by 90 degrees, so repeated clicks build up a cross.
+            """
+            new_angle: float = (90 * len(current_table)) % 360
+            new_row = pd.DataFrame(
+                {
+                    SUPPORT_EXTENT_COLUMN: [SUPPORT_EXTENTS[0]],
+                    SUPPORT_WIDTH_COLUMN: [DEFAULT_SUPPORT_WIDTH.to_value(u.mm)],
+                    SUPPORT_ANGLE_COLUMN: [new_angle],
+                }
+            )
+            st.session_state["supports"] = pd.concat(
+                [current_table, new_row], ignore_index=True
+            )
+            st.session_state["supports_editor_version"] += 1
+
+        def clear_all_supports() -> None:
+            """Clear all supports from the table."""
+            st.session_state["supports"] = pd.DataFrame(
+                {
+                    SUPPORT_EXTENT_COLUMN: pd.Series(dtype="str"),
+                    SUPPORT_WIDTH_COLUMN: pd.Series(dtype="float"),
+                    SUPPORT_ANGLE_COLUMN: pd.Series(dtype="float"),
+                }
+            )
+            st.session_state["supports_editor_version"] += 1
+
+        button_cols = st.columns(3)
+
+        with button_cols[0]:
+            st.button(
+                "Add support",
+                icon=":material/add:",
+                on_click=add_support,
+                args=(supports_table,),
+            )
+
+        with button_cols[1]:
+            st.button(
+                "Clear all supports",
+                icon=":material/delete:",
+                on_click=clear_all_supports,
+                type="secondary",
+            )
+
+        with button_cols[2]:
+            ...
+            # I'd like to be able to delete individual supports
+
+        # Length of each support: just beyond the edge of the primary, so that the
+        # support is guaranteed to fully cut through the aperture
+        support_length: ScalarQuantity = primary.max_radius * SUPPORT_LENGTH_FACTOR
+
+        supports: Shape = NullShape()
+
+        for row in supports_table.dropna().itertuples(index=False):
+            extent, width_mm, angle_deg = row
+            if width_mm <= 0:
+                continue
+
+            width: ScalarQuantity = width_mm * u.mm
+
+            if extent == "Radius":
+                support: Shape = Rectangle(
+                    width=support_length, height=width
+                ).translate(dx=support_length / 2)
+            else:
+                support: Shape = Rectangle(width=2 * support_length, height=width)
+
+            supports: Shape = supports | support.rotate(angle_deg * u.deg)
 
     with st.expander("Wavelength", expanded=True):
         if st.toggle(
@@ -311,9 +456,8 @@ with settings_column:
                 key="colour_psf",
             )
 
-    if st.toggle("Sample PSF on detector pixel grid?"):
-        with st.expander("Detector", expanded=True):
-            ...
+    with st.expander("PSF Sampling", expanded=True):
+        ...
 
     with st.expander("Display options", expanded=True):
         # Compute an appropriate FOV depending on telescope max radius
@@ -357,7 +501,7 @@ with settings_column:
 
         st.toggle("Display PSF with log scale?", value=False, key="log_psf")
 
-geometry: Shape = primary - secondary
+geometry: Shape = primary - secondary - supports
 pupil = Pupil(geometry)
 grid = PupilGrid(npix=1024, extent=geometry.max_radius * 8)
 sampled_pupil: SampledPupil = pupil.sample(grid)
