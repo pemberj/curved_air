@@ -2,7 +2,12 @@
 
 """
 TODO:
-  - Different wavelengths: generate PSF with up to three different wavelengths?
+  - Tune support structure configuration - button in each row of the table to delete
+    that support?
+  - For wavelengths outside of the visible range, at the moment the RGB colour is just
+    black/grey. In the case of multiple wavelengths, I'd like to use red, green, and
+    blue to represent the three wavelengths, but not sure how to handle this if one of
+    the wavelengths is still inside visible...
 """
 
 from pathlib import Path
