@@ -73,6 +73,11 @@ pages: list = [
         icon="🔭",
     ),
     st.Page(
+        page=APP_PATH / "pages" / "point_spread_function.py",
+        title="Point Spread Function",
+        icon="✴️",
+    ),
+    st.Page(
         page=APP_PATH / "pages" / "cte_match.py",
         title="CTE Match",
         icon="🔩",
