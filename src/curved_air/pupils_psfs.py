@@ -28,7 +28,7 @@ import numpy as np
 from astropy import units as u
 from numpy.typing import NDArray
 
-from curved_air.geometry import Circle, Rectangle, RegularPolygon, Shape
+from curved_air.geometry import HEX_FACTOR, Circle, Rectangle, RegularPolygon, Shape
 
 if TYPE_CHECKING:
     from astropy.units import Quantity
@@ -344,8 +344,6 @@ def segmented_telescope(
     European Extremely Large Telescope (ELT), etc.
     """
 
-    HEX_FACTOR: float = 1.15470  # Factor between circumradius and flat-to-flat distance
-
     if num_hexagon_rings is None:
         assert max_radius is not None, (
             "max_radius must be specified if num_hexagon_rings is None"
@@ -382,12 +380,12 @@ def segmented_telescope(
 
 
 JWST_SPIDERS: Shape = (
-    Rectangle(width=80 * u.mm, height=4 * u.m).translate(dy=2 * u.m)
+    Rectangle(width=80 * u.mm, height=4 * u.m).translate(dy=-2 * u.m)
     | Rectangle(width=80 * u.mm, height=4 * u.m)
-    .translate(dy=-2 * u.m)
+    .translate(dy=2 * u.m)
     .rotate(30 * u.deg)
     | Rectangle(width=80 * u.mm, height=4 * u.m)
-    .translate(dy=-2 * u.m)
+    .translate(dy=2 * u.m)
     .rotate(-30 * u.deg)
 )
 
