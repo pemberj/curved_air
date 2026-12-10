@@ -376,9 +376,9 @@ with settings_column:
                 type="secondary",
             )
 
-        with button_cols[2]:
-            ...
-            # I'd like to be able to delete individual supports
+        # with button_cols[2]:
+        # ...
+        # I'd like to be able to delete individual supports
 
         # Length of each support: just beyond the edge of the primary, so that the
         # support is guaranteed to fully cut through the aperture
