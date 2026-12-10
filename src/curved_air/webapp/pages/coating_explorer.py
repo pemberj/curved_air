@@ -54,6 +54,8 @@ from curved_air.utils import st_quantity_input
 from curved_air.webapp import badges, bmac
 
 if TYPE_CHECKING:
+    from numpy.typing import NDArray
+
     from curved_air.type_hinting import ArrayQuantity
 
 st.set_page_config(
@@ -359,9 +361,9 @@ with plot_col:
                     substrate_material=coating_material,
                 )
 
-                range_mask = (result.wls >= st.session_state["min_wavelength"]) & (
-                    result.wls <= st.session_state["max_wavelength"]
-                )
+                range_mask: NDArray = (
+                    result.wls >= st.session_state["min_wavelength"]
+                ) & (result.wls <= st.session_state["max_wavelength"])
 
                 try:
                     candidate_max_ys: tuple[float, float, float] = (
@@ -442,6 +444,7 @@ with plot_col:
         template="plotly_dark",
         height=800,
         hovermode="x",
+        legend={"yanchor": "top", "y": 0.99, "xanchor": "right", "x": 0.99},
     )
 
     fig.update_xaxes(
