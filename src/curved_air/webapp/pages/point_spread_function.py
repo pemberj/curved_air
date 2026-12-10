@@ -267,7 +267,7 @@ with settings_column:
                 )
 
                 secondary: Shape = secondary.rotate(
-                    st.session_state["rotation_angle"]
+                    st.session_state.get("rotation_angle", 0 * u.deg)
                     + st.session_state["secondary_rotation_angle"]
                 )
 
@@ -461,8 +461,8 @@ with settings_column:
                 key="colour_psf",
             )
 
-    with st.expander("PSF Sampling", expanded=True):
-        ...
+    # with st.expander("PSF Sampling", expanded=True):
+    #     ...
 
     with st.expander("Display options", expanded=True):
         # Compute an appropriate FOV depending on telescope max radius
@@ -485,7 +485,7 @@ with settings_column:
             1.22 * ((wavelength_to_use / diameter_to_use).si.value) * u.radian
         ).to(u.arcsec)
 
-        default_fov: ScalarQuantity = 4 * airy_radius
+        default_fov: ScalarQuantity = 12 * airy_radius
 
         subcols = st.columns(2)
 
