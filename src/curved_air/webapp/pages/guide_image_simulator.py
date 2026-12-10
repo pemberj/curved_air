@@ -14,7 +14,7 @@ from astropy.units import Quantity
 from numpy.typing import NDArray
 from plotly import graph_objects as go
 
-from curved_air.detectors import DETECTORS, Detector
+from curved_air.detectors import CMOS_DETECTORS, Detector
 from curved_air.plotting import plot_style
 from curved_air.type_hinting import ArrayQuantity, ScalarQuantity
 from curved_air.utils import st_quantity_input
@@ -376,7 +376,7 @@ def simulate_image(
     telescope_mirror_reflectivity: Path | str | float = 0.9,
     guide_focal_ratio: float = 3.5,
     guiding_split: Path | str | float = 0.05,
-    detector: Detector = DETECTORS["IMX174"],
+    detector: Detector = CMOS_DETECTORS["Sony IMX174 (CMOS)"],
     image_size: int = 44,
     centroid_ROI: int = 30,
     fibre_size: float | ScalarQuantity | None = None,
@@ -455,6 +455,9 @@ def simulate_image(
         wavelengths=wavelengths,
         csv=detector.QE,
     )
+
+    if _detector_QE is None:
+        _detector_QE = np.ones_like(wavelengths.value)
 
     flux = (
         _photon_flux
@@ -788,20 +791,20 @@ with settings_column:
     with st.expander("Detector", expanded=True):
         st.selectbox(
             "Detector",
-            options=[*list(DETECTORS), "Custom"],
-            index=0,
+            options=[*list(CMOS_DETECTORS), "Custom"],
+            index=list(CMOS_DETECTORS).index("Sony IMX174 (CMOS)"),
             width=400,
             key="detector_preset",
         )
 
         if st.session_state.get("detector_preset", "Custom") != "Custom":
             try:
-                detector: Detector = DETECTORS[st.session_state["detector_preset"]]
+                detector: Detector = CMOS_DETECTORS[st.session_state["detector_preset"]]
             except KeyError:
                 st.error(
                     f"Detector {st.session_state['detector_preset']} not found in DETECTORS."
                 )
-                detector: Detector = DETECTORS["IMX174"]
+                detector: Detector = CMOS_DETECTORS["Sony IMX174 (CMOS)"]
 
             st.session_state["detector"] = detector
 
