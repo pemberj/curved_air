@@ -1,0 +1,46 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 1624",
+  "category": "optical",
+  "description": "High index (1.624 cured) UV-curing adhesive for glass-to-glass bonding; 1100-1200 cps, Shore D 70.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 3.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air."
+  },
+  "refractive_index_liquid": 1.6,
+  "refractive_index_cured": 1.624,
+  "color": "clear",
+  "viscosity": {"value": 1100.0, "unit": "cP"},
+  "viscosity_max": {"value": 1200.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 70.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 90.0, "unit": "deg_C"},
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-1624-TDS.pdf",
+  "notes": [
+    "Temperature range -15 C to 90 C stated for glass bonding."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 78",
+  "category": "optical",
+  "description": "High-viscosity (8,000-11,000 cps) UV/visible (blue-violet) curing adhesive designed for plastic-to-plastic and plastic-to-glass optical bonds, with excellent adhesion to CR-39, polarizing film, Delrin, nylon, CAB, polycarbonate and acrylic.",
+  "cure": {
+    "mechanisms": [
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [320.0, 400.0], "unit": "nm"},
+    "visible_range": {"value": [400.0, 450.0], "unit": "nm"},
+    "energy_full_cure": {"value": 3.5, "unit": "J / cm2"},
+    "notes": "Peak absorption at 325, 365 and 405 nm. 3.5 J/cm2 for long-wave UV or 7 J/cm2 for visible light. Precure 15 s with 100 W Hg lamp at 6\" (extendable to minutes with a very low intensity source); final cure 5-10 min with the same lamp."
+  },
+  "refractive_index_liquid": 1.5,
+  "refractive_index_cured": 1.52,
+  "transmission": {
+    "wavelength": {"value": [300.0, 325.0, 350.0, 375.0, 400.0, 425.0, 450.0, 500.0, 550.0, 600.0, 650.0, 700.0, 750.0], "unit": "nm"},
+    "transmission": [0.29, 0.34, 0.63, 0.82, 0.93, 0.98, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+    "source": "digitized",
+    "note": "Read by eye from the 13 markers of the datasheet plot; approx. +/-2 %T."
+  },
+  "color": "slight yellow tint",
+  "viscosity": {"value": 8000.0, "unit": "cP"},
+  "viscosity_max": {"value": 11000.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 649.0, "unit": "psi"},
+    "modulus": {"value": 1140.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.57,
+    "hardness_shore_d": 55.0
+  },
+  "adhesion": [
+    {
+      "substrate": "plastic",
+      "rating": "excellent",
+      "material": "CR-39, polarizing film, Delrin, nylon, cellulose acetate butyrate, polycarbonate, acrylics"
+    },
+    {
+      "substrate": "glass",
+      "rating": "unknown",
+      "note": "plastic-to-glass bonding"
+    }
+  ],
+  "shelf_life": {"value": 8.0, "unit": "month"},
+  "applications": [
+    "plastic-to-plastic optical bonding",
+    "plastic-to-glass optical bonding",
+    "polarizing film laminates"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-78-TDS.pdf",
+  "other_properties": {
+    "dielectric_constant_1mhz": 4.87,
+    "dissipation_factor_1mhz": 0.092,
+    "volume_resistivity": {"value": 2.2e+16, "unit": "Ohm cm"},
+    "surface_resistivity": {"value": 2050000000000.0, "unit": "MOhm"},
+    "dielectric_strength": {"value": 624.0, "unit": "V"},
+    "debond": "methylene chloride soak (overnight); dissolves many plastics"
+  },
+  "notes": [
+    "No service temperature range stated.",
+    "Intro text says 'clear, colorless' but property table lists color as 'slight yellow tint'.",
+    "Volume resistivity printed as '22 x 10 to the 15 power' (unusual mantissa); unit printed 'ohm/cm'.",
+    "volume_resistivity: datasheet value \"22e15 (as printed: '22 x 10 to the 15 power')\"",
+    "dielectric_strength: datasheet value \"624 (unit printed as 'volts')\""
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "manufacturer": "Norland",
+  "name": "NEA 155",
+  "category": "electronic",
+  "description": "One-part, solvent-free, heat-curing red thixotropic paste for bonding SMT devices to printed circuit boards so they survive the solder bath; also for sealing and potting. Electrically insulating, long shelf life, fast cure.",
+  "cure": {
+    "mechanisms": [
+      "heat"
+    ],
+    "notes": "Datasheet only says it cures 'in minutes at high temperatures'; no temperature/time schedule given. Will not dry out, change viscosity or cure under normal handling."
+  },
+  "color": "red",
+  "viscosity": {"value": 150000.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 90.0
+  },
+  "adhesion": [
+    {
+      "substrate": "pcb",
+      "rating": "excellent"
+    },
+    {
+      "substrate": "ceramic",
+      "rating": "excellent"
+    },
+    {
+      "substrate": "metal",
+      "rating": "excellent"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "excellent",
+      "note": "'many plastics'"
+    }
+  ],
+  "applications": [
+    "SMT component bonding to PCBs before wave soldering",
+    "sealing",
+    "potting of electronic components"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NEA-155-TDS.pdf",
+  "other_properties": {
+    "rheology": "thixotropic paste; applied by syringe, screen printing or pin transfer",
+    "solvent": "solvent free",
+    "dielectric_constant_1mhz": 4.0,
+    "dissipation_factor_1mhz": 0.045,
+    "volume_resistivity": {"value": 1000000000000000.0, "unit": "Ohm cm"},
+    "surface_resistivity": {"value": 1000000000.0, "unit": "MOhm"},
+    "dielectric_strength": {"value": 980.0, "unit": "V / mil"},
+    "arc_resistance": {"value": 95.0, "unit": "s"},
+    "storage": "cool, dark, original container; do not freeze"
+  },
+  "notes": [
+    "Cure schedule not specified on datasheet.",
+    "Datasheet typos: 'in a single component' (is), 'thixotropic past' (paste)."
+  ]
+}

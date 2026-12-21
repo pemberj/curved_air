@@ -1,0 +1,58 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 170",
+  "category": "optical",
+  "description": "Very high index (n=1.705 cured) UV/visible-curing optical adhesive for glass-to-glass bonding; cures very rigid and brittle. Slightly yellow liquid curing to a clear film.",
+  "cure": {
+    "mechanisms": [
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "visible_range": {"value": [400.0, 450.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Datasheet gives peak absorption at 365 nm. When used as a coating or exposed to air, cure under nitrogen to avoid a tacky surface from oxygen inhibition."
+  },
+  "refractive_index_liquid": 1.68,
+  "refractive_index_cured": 1.705,
+  "transmission": {
+    "wavelength": {"value": [350.0, 400.0, 450.0, 500.0, 550.0], "unit": "nm"},
+    "transmission": [0.755, 0.96, 0.982, 0.989, 0.992],
+    "source": "tabulated",
+    "note": "Tabulated in the datasheet for 350-550 nm. The datasheet adds only a lower bound of '>95%' for 600-2000 nm, which is not stored as data points (it would create an artificial dip below the 550 nm value)."
+  },
+  "color": "slightly yellow tinted liquid; cures to a clear film",
+  "viscosity": {"value": 4800.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 90200.0, "unit": "psi"},
+    "modulus": {"value": 863.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.013,
+    "hardness_shore_d": 75.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate, polycarbonate"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 100.0, "unit": "deg_C"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-170-TDS.pdf",
+  "other_properties": {
+    "storage": "cool (5-25 C), dark; if refrigerated, warm to room temperature before use"
+  },
+  "notes": [
+    "Mechanical values recorded as printed: modulus 863 psi with tensile strength 90,200 psi is physically implausible (tensile >> modulus, and inconsistent with 1.3% elongation and 'very rigid' description); values look swapped or mistyped."
+  ]
+}

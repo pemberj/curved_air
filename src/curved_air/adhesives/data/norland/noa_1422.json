@@ -1,0 +1,55 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 1422",
+  "category": "optical",
+  "description": "Very low refractive index (1.409 cured) UV/visible-curing adhesive for glass-to-glass and glass-to-metal bonding; soft (Shore D 20).",
+  "cure": {
+    "mechanisms": [
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 3.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air. Datasheet says it cures with UV 'and/or visible light' but gives no visible wavelength range."
+  },
+  "refractive_index_liquid": 1.397,
+  "refractive_index_cured": 1.409,
+  "viscosity": {"value": 1100.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 20.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good",
+      "note": "recommended for glass-to-metal bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "CAB, polycarbonate, other plastics"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 6.0, "unit": "month"},
+  "applications": [
+    "glass-to-glass bonding",
+    "glass-to-metal bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-1422-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "acetone cleanup before full cure; methylene chloride soak to separate fully cured assemblies"
+  },
+  "notes": [
+    "Shelf life stated as at least 6 months from date of shipment; actual expiry on container label."
+  ]
+}

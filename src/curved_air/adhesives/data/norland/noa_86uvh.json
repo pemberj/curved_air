@@ -1,0 +1,70 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 86UVH",
+  "category": "optical",
+  "description": "Optically clear UV (315-385 nm) and/or heat curing adhesive with a latent heat catalyst for shadowed areas; meets Bellcore 85/85 and USP Class VI. Recommended for bonding glass to plastic.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 385.0], "unit": "nm"},
+    "energy_full_cure": {"value": 2.5, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven; <80 C does not appreciably activate the catalyst"
+      }
+    ],
+    "secondary_heat_cure_required": false,
+    "notes": "Peak absorption at 325 and 365 nm. Latent heat catalyst cures shadowed areas; faster cure possible with infrared ovens. Areas in contact with air cure tacky unless exposed to UV light or given the 125 C cure. Heat cure not required if all adhesive receives proper UV exposure."
+  },
+  "refractive_index_liquid": 1.52,
+  "refractive_index_cured": 1.55,
+  "color": "liquid has slight yellow tint that disappears upon curing",
+  "viscosity": {"value": 170000.0, "unit": "cP"},
+  "viscosity_max": {"value": 200000.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 7834.0, "unit": "psi"},
+    "modulus": {"value": 360400.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.028,
+    "hardness_shore_d": 75.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for bonding glass to plastic"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "note": "recommended for bonding glass to plastic"
+    }
+  ],
+  "service_temp_min": {"value": -125.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-plastic bonding",
+    "shadowed-area bonding (heat cure)"
+  ],
+  "certifications": [
+    "Bellcore 85C/85%RH 2000 h",
+    "USP Class VI"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-86UVH-TDS.pdf",
+  "other_properties": {
+    "storage": "refrigerated 1-5 C, dark"
+  },
+  "notes": [
+    "Text says 'low viscosity' but the table gives 170,000-200,000 cps - contradictory (possibly copied from NOA 86TKH).",
+    "Datasheet states -125 C to 125 C 'before aging'."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "manufacturer": "Norland",
+  "name": "NEA 123M",
+  "category": "electronic",
+  "description": "Medium-viscosity (12,000-15,000 cps) thixotropic version of NEA 123: UV-curing electronic adhesive with latent heat catalyst, curing to a low-modulus polymer.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 380.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 4.5, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven"
+      }
+    ],
+    "oxygen_inhibited": false,
+    "secondary_heat_cure_required": false,
+    "notes": "Cures tack free in seconds under UV. Approx. cure times: Opticure LED 200 5-10 s at 1/2 in; Opticure UV/VIS Wand 6-12 s at 1/2 in; Bench Mount Lamp 25 min at 6 in. Latent heat catalyst cures shadowed areas; heat cure not required if all adhesive gets proper UV exposure. Temperatures below 60 C will not appreciably activate the catalyst. Cure is strongly exothermic; let parts cool before testing."
+  },
+  "viscosity": {"value": 12000.0, "unit": "cP"},
+  "viscosity_max": {"value": 15000.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 657.0, "unit": "psi"},
+    "modulus": {"value": 2380.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.6,
+    "hardness_shore_d": 64.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good"
+    },
+    {
+      "substrate": "pcb",
+      "rating": "good"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "note": "'many plastics'"
+    }
+  ],
+  "service_temp_min": {"value": -150.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 150.0, "unit": "deg_C"},
+  "applications": [
+    "wire tacking",
+    "chip capacitor bonding",
+    "coil termination",
+    "tamper proofing adjustable components"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NEA-123M-TDS.pdf",
+  "other_properties": {
+    "rheology": "thixotropic paste",
+    "dielectric_constant_1mhz": 4.22,
+    "dissipation_factor_1mhz": 0.0336,
+    "volume_resistivity": {"value": 858000000000000.0, "unit": "Ohm cm"},
+    "surface_resistivity": {"value": 306000000000000.0, "unit": "MOhm"},
+    "debond": "uncured: acetone or alcohol wipe; cured: pry off with knife edge or soak in 90:10 methylene chloride:methanol",
+    "storage": "cool, dark, original container; do not freeze; never expose bulk to heat or UV (violent exotherm)"
+  }
+}

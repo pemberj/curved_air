@@ -1,0 +1,80 @@
+{
+  "manufacturer": "Norland",
+  "name": "NEA 123HGA",
+  "category": "electronic",
+  "description": "Low-outgassing thixotropic UV-curing adhesive (NASA ASTM E-595 TML 1.55-1.74%, CVCM 0.03%) with latent heat catalyst; stiffer, harder and more resistive than NEA 123, for precision tacking and head gimbal assembly bonding.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 390.0], "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven"
+      }
+    ],
+    "oxygen_inhibited": false,
+    "secondary_heat_cure_required": false,
+    "notes": "Cures tack free in seconds under UV. Approx. cure times: Opticure LED 200 10-20 s at 1/2 in; Opticure UV/VIS Wand 12-25 s at 1/2 in; Bench Mount Lamp 50 min at 6 in. Latent heat catalyst cures shadowed areas; heat cure not required if all adhesive gets proper UV exposure. Temperatures below 60 C will not appreciably activate the catalyst. Below 70 C curing is not practical. Heating previously UV-cured material is harmless and generally lowers outgassing. Thermal cure is not oxygen-inhibited at 125 C, but near 80 C the air-exposed surface may stay tacky; nitrogen allows tack-free low-temperature cure. Cure is strongly exothermic; let parts cool before testing. Formulated for UV-A 320-390 nm; sources with peak intensity near 365 nm (medium pressure mercury, halide, xenon) are very effective."
+  },
+  "viscosity": {"value": 200000.0, "unit": "cP"},
+  "viscosity_max": {"value": 350000.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 3790.0, "unit": "psi"},
+    "modulus": {"value": 321000.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.25,
+    "hardness_shore_d": 80.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "excellent",
+      "material": "glass, silica"
+    },
+    {
+      "substrate": "metal",
+      "rating": "excellent",
+      "material": "stainless steel, aluminum, copper, metals in general"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "fair",
+      "material": "polypropylene, polycarbonate, vinyl, polyacetal (Delrin)",
+      "note": "datasheet: 'fair to good'"
+    }
+  ],
+  "applications": [
+    "wire tacking",
+    "chip capacitor bonding",
+    "coil termination",
+    "head gimbal assembly bonding",
+    "tamper proofing adjustable components"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NEA-123HGA-TDS.pdf",
+  "other_properties": {
+    "rheology": "thixotropic paste",
+    "outgassing_uv_only_astm_e595": "TML 1.74%, CVCM 0.03%, WVR 0.20%",
+    "outgassing_uv_plus_125c_12min_astm_e595": "TML 1.55%, CVCM 0.03%, WVR 0.22%",
+    "dielectric_constant_1mhz": 3.852,
+    "dissipation_factor_1mhz": 0.04,
+    "volume_resistivity": {"value": 1700000000000000.0, "unit": "Ohm cm"},
+    "surface_resistivity": ">1.0e15 MOhm",
+    "dielectric_strength": {"value": 814.0, "unit": "V / mil"},
+    "arc_resistance": {"value": 100.0, "unit": "s"},
+    "debond": "uncured: acetone or alcohol wipe; cured: pry off with knife edge or soak in 90:10 methylene chloride:methanol",
+    "storage": "cool, dark, original container; do not freeze; never expose bulk to heat or UV (violent exotherm)"
+  },
+  "notes": [
+    "No service temperature range stated.",
+    "Storage: refrigeration ideal but not necessary; warm to room temperature before use."
+  ]
+}

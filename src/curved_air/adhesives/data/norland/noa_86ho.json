@@ -1,0 +1,75 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 86HO",
+  "category": "optical",
+  "description": "Low-viscosity, optically clear adhesive curable by long-wave UV, visible (blue-violet) light or heat via a latent heat catalyst; meets Bellcore 85/85 and USP Class VI. Recommended for bonding glass to plastic.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv",
+      "visible"
+    ],
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven; <80 C does not appreciably activate the catalyst"
+      }
+    ],
+    "secondary_heat_cure_required": false,
+    "notes": "Latent heat catalyst cures shadowed areas; faster cure possible with infrared ovens. Areas in contact with air cure tacky unless exposed to UV light or given the 125 C cure. Heat cure not required if all adhesive receives proper UV exposure. No UV/visible wavelength range or cure energy given on the datasheet."
+  },
+  "refractive_index_liquid": 1.52,
+  "refractive_index_cured": 1.55,
+  "transmission": {
+    "wavelength": {"value": [320.0, 325.0, 330.0, 335.0, 340.0, 345.0, 350.0, 355.0, 360.0, 365.0, 370.0, 375.0, 380.0, 385.0, 390.0, 395.0, 400.0, 405.0, 410.0, 415.0, 420.0, 425.0, 430.0, 435.0, 440.0, 445.0, 450.0, 475.0, 500.0, 525.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 725.0, 750.0, 775.0, 800.0, 825.0, 850.0, 875.0, 900.0, 925.0, 950.0, 975.0, 1000.0, 1025.0, 1050.0, 1075.0, 1100.0, 1125.0, 1150.0, 1175.0, 1200.0, 1225.0], "unit": "nm"},
+    "transmission": [0.669, 0.733, 0.79, 0.839, 0.867, 0.892, 0.911, 0.93, 0.942, 0.954, 0.964, 0.972, 0.977, 0.981, 0.982, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985],
+    "source": "digitized",
+    "note": "Digitized from the datasheet plot (0.2-1.3 um, linear axis); approx. +/-2 %T, +/-5 nm."
+  },
+  "color": "liquid has slight yellow tint that disappears upon curing",
+  "viscosity": {"value": 200.0, "unit": "cP"},
+  "viscosity_max": {"value": 300.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 7834.0, "unit": "psi"},
+    "modulus": {"value": 360400.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.028,
+    "hardness_shore_d": 75.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for bonding glass to plastic"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "note": "recommended for bonding glass to plastic"
+    }
+  ],
+  "service_temp_min": {"value": -125.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-plastic bonding",
+    "shadowed-area bonding (heat cure)"
+  ],
+  "certifications": [
+    "Bellcore 85C/85%RH 2000 h",
+    "USP Class VI"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-86HO-TDS.pdf",
+  "other_properties": {
+    "storage": "refrigerated 1-5 C, dark"
+  },
+  "notes": [
+    "Datasheet states -125 C to 125 C 'before aging'.",
+    "Storage paragraph says 'Keep NOA 86TH refrigerated' - copy/paste typo for NOA 86HO."
+  ]
+}

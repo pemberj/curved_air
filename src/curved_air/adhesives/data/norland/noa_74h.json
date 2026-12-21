@@ -1,0 +1,80 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 74H",
+  "category": "optical",
+  "description": "Very fast-curing, low-viscosity UV adhesive with a latent heat catalyst for shadowed areas; sets thin films in under 10 s with handheld/desktop UV sources and is stable in dispenser tips. Bonds glass, metal, PCBs and glass-filled plastics.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 380.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 4.5, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven; below 80 C does not appreciably activate"
+      }
+    ],
+    "secondary_heat_cure_required": false,
+    "notes": "4.5 J/cm2 is for a film; drops/beads need more. Thin films set in <10 s, thick films in 20 s. Cures from the surface down. Heat cure only needed for areas not reached by UV; IR ovens faster. Air-exposed areas cure tacky unless exposed to UV or given the 125 C cure. 2x15 W black lights at 6\": 30 min; Opticure LED 200 or UV/Vis Wand at 1/2\": 5-15 s. Optimum adhesion after 1 week RT aging."
+  },
+  "refractive_index_liquid": 1.49,
+  "refractive_index_cured": 1.52,
+  "transmission": {
+    "wavelength": {"value": [320.0, 325.0, 330.0, 335.0, 340.0, 345.0, 350.0, 355.0, 360.0, 365.0, 370.0, 375.0, 380.0, 385.0, 390.0, 395.0, 400.0, 405.0, 410.0, 415.0, 420.0, 425.0, 430.0, 435.0, 440.0, 445.0, 450.0, 475.0, 500.0, 525.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 725.0, 750.0, 775.0, 800.0, 825.0, 850.0, 875.0, 900.0, 925.0, 950.0, 975.0, 1000.0, 1025.0, 1050.0, 1075.0, 1100.0, 1125.0, 1150.0, 1175.0, 1200.0, 1225.0], "unit": "nm"},
+    "transmission": [0.367, 0.364, 0.369, 0.381, 0.395, 0.419, 0.448, 0.478, 0.521, 0.561, 0.619, 0.663, 0.726, 0.778, 0.846, 0.914, 0.943, 0.964, 0.976, 0.982, 0.986, 0.988, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+    "source": "digitized",
+    "note": "Digitized from the datasheet plot (0.2-1.3 um, linear axis); approx. +/-2 %T, +/-5 nm."
+  },
+  "viscosity": {"value": 80.0, "unit": "cP"},
+  "viscosity_max": {"value": 95.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 217.0, "unit": "psi"},
+    "modulus": {"value": 2900.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.3,
+    "hardness_shore_d": 30.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good"
+    },
+    {
+      "substrate": "pcb",
+      "rating": "good"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "glass-filled plastics"
+    }
+  ],
+  "service_temp_min": {"value": -80.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 8.0, "unit": "month"},
+  "applications": [
+    "fast precision bonding of optical components",
+    "shadowed-area bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/02/NOA-74H-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "methylene chloride soak (overnight if only precured)",
+    "cleanup_solvents": "acetone, alcohol (uncured)"
+  },
+  "notes": [
+    "Text describes a 'tough, hard polymer' but the property table lists Shore D 30, modulus 2,900 psi and tensile 217 psi (identical to NOA 74 except elongation); recorded as printed, table may be inconsistent with text."
+  ]
+}

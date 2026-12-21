@@ -1,0 +1,66 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 146H",
+  "category": "optical",
+  "description": "Clear, colorless, low-viscosity (40 cps) photopolymer curing by UV, visible light or heat (latent catalyst); designed for the best optical bond plastic-to-plastic and plastic-to-glass. Low shrinkage, slight flexibility, cured index 1.491.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [320.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 4.5, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven; faster with infrared ovens"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"}
+      }
+    ],
+    "secondary_heat_cure_required": false,
+    "notes": "Peak absorption at 325 and 365 nm. Visible (blue-violet) cure mentioned but no wavelength range given. Two-step cure: ~15 s precure (100 W Hg lamp at 6\") then 5-10 min full cure. Areas in contact with air cure tacky unless exposed to UV or given the 125 C cure. Below 80 C heat will not appreciably activate the catalyst. Latent heat catalyst cures shadowed areas; heat cure not required if all adhesive receives proper UV exposure."
+  },
+  "refractive_index_liquid": 1.46,
+  "refractive_index_cured": 1.491,
+  "transmission": {
+    "wavelength": {"value": [300.0, 325.0, 350.0, 375.0, 400.0, 425.0, 450.0, 500.0, 550.0, 600.0, 650.0, 700.0, 750.0], "unit": "nm"},
+    "transmission": [0.29, 0.34, 0.63, 0.82, 0.93, 0.98, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99],
+    "source": "digitized",
+    "note": "Read by eye from the 13 markers of the datasheet plot; approx. +/-2 %T."
+  },
+  "color": "clear, colorless",
+  "viscosity": {"value": 40.0, "unit": "cP"},
+  "mechanical": {},
+  "adhesion": [
+    {
+      "substrate": "plastic",
+      "rating": "excellent",
+      "material": "CR-39, polarized film, Delrin, nylon, cellulose acetate butyrate, polycarbonate, acrylics"
+    },
+    {
+      "substrate": "glass",
+      "rating": "excellent"
+    }
+  ],
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "plastic-to-plastic optical bonding",
+    "plastic-to-glass optical bonding",
+    "ophthalmic lenses (CR-39)",
+    "polarized film"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-146H-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "methylene chloride soak (overnight); caution: dissolves many plastics"
+  },
+  "notes": [
+    "Datasheet typo 'ultraviolent light'."
+  ]
+}

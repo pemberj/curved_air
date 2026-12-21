@@ -1,0 +1,40 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 141",
+  "category": "optical",
+  "description": "Very low viscosity (20 cps), low refractive index (1.458 cured) UV-curing adhesive for glass-to-glass bonding.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air."
+  },
+  "refractive_index_liquid": 1.4,
+  "refractive_index_cured": 1.458,
+  "color": "clear",
+  "viscosity": {"value": 20.0, "unit": "cP"},
+  "mechanical": {},
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate"
+    }
+  ],
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-141-TDS.pdf",
+  "notes": [
+    "Liquid refractive index printed as just '1.4' (fewer digits than other products)."
+  ]
+}
