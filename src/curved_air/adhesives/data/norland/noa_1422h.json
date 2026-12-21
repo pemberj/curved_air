@@ -1,0 +1,68 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 1422H",
+  "category": "optical",
+  "description": "Very low refractive index (1.409 cured) UV/visible-curing adhesive with latent heat catalyst for shadowed areas for glass-to-glass and glass-to-metal bonding; soft (Shore D 20).",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 3.0, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"}
+      }
+    ],
+    "oxygen_inhibited": true,
+    "secondary_heat_cure_required": false,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air. Latent heat catalyst cures shadowed areas; temperatures below 80 C will not activate it. Heat cure brings partially cured adhesive to full properties but is not required if all adhesive receives proper UV exposure. Datasheet says it cures with UV 'and/or visible light' but gives no visible wavelength range."
+  },
+  "refractive_index_liquid": 1.397,
+  "refractive_index_cured": 1.409,
+  "viscosity": {"value": 1100.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 20.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good",
+      "note": "recommended for glass-to-metal bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "CAB, polycarbonate, other plastics"
+    }
+  ],
+  "service_temp_min": {"value": -125.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-glass bonding",
+    "glass-to-metal bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-1422H-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "acetone cleanup before full cure; methylene chloride soak to separate fully cured assemblies"
+  },
+  "notes": [
+    "Temperature range printed as -125 C to 125 C, whereas otherwise-identical NOA 1422 lists -15 C to 125 C; possible typo."
+  ]
+}

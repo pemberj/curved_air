@@ -1,0 +1,75 @@
+{
+  "manufacturer": "Norland",
+  "name": "NCA 130",
+  "category": "electronic",
+  "description": "Silver-filled, one-part conductive adhesive for static dissipation; UV tacks in place and must be heat cured to become electrically conductive. Used for wire tacking and head gimbal assembly bonding.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 400.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 360.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 100.0, "unit": "deg_C"},
+        "time": {"value": 60.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 15.0, "unit": "min"},
+        "note": "convection oven"
+      }
+    ],
+    "oxygen_inhibited": false,
+    "secondary_heat_cure_required": true,
+    "notes": "UV cure fixes parts (max recommended UV-cure thickness 3 mils); heat cure required for full cure and for electrical conductivity (max recommended heat-cure thickness 10 mils). Cures tack free. Very exothermic."
+  },
+  "viscosity": {"value": 10000.0, "unit": "cP"},
+  "viscosity_max": {"value": 15000.0, "unit": "cP"},
+  "mechanical": {},
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good"
+    },
+    {
+      "substrate": "pcb",
+      "rating": "good"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "note": "'many plastics'"
+    }
+  ],
+  "service_temp_min": {"value": -150.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 150.0, "unit": "deg_C"},
+  "shelf_life": {"value": 8.0, "unit": "month"},
+  "applications": [
+    "wire tacking",
+    "head gimbal assembly bonding",
+    "static buildup prevention"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NP-NCA-130-TDS.pdf",
+  "other_properties": {
+    "filler": "silver",
+    "conductivity": "electrically conductive (static dissipative) after heat cure; no resistivity value given",
+    "debond": "uncured: acetone or alcohol wipe; cured: pry off with knife edge or soak in 90:10 methylene chloride:methanol",
+    "storage": "cool, dark, original container; at least 4 months shelf life guaranteed from shipment; do not freeze"
+  },
+  "notes": [
+    "No resistivity or mechanical data given.",
+    "Caution text refers to 'Norland Electronic Adhesive 123' (copy-paste error)."
+  ]
+}

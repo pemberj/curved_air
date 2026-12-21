@@ -1,0 +1,60 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 1442H",
+  "category": "optical",
+  "description": "Low refractive index (1.421 cured), 1100 cps UV-curing adhesive with latent heat catalyst for shadowed areas for glass-to-glass bonding; soft (Shore D 20).",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 3.0, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"}
+      }
+    ],
+    "oxygen_inhibited": true,
+    "secondary_heat_cure_required": false,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air. Latent heat catalyst cures shadowed areas; temperatures below 80 C will not activate it. Heat cure brings partially cured adhesive to full properties but is not required if all adhesive receives proper UV exposure."
+  },
+  "refractive_index_liquid": 1.416,
+  "refractive_index_cured": 1.421,
+  "viscosity": {"value": 1100.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 20.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-1442H-TDS.pdf",
+  "other_properties": {
+    "debond": "acetone cleanup before full cure; methylene chloride soak to separate fully cured assemblies"
+  },
+  "notes": [
+    "Heat-cure paragraph says 'In addition to the UV cure and visible light cure', but the intro only mentions UV light or heat and no visible range is given; visible not recorded as a mechanism."
+  ]
+}

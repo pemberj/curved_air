@@ -1,0 +1,56 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 170F",
+  "category": "optical",
+  "description": "Flexible very high index (n=1.70 cured) UV/visible-curing optical adhesive for glass-to-glass bonding; soft (Shore D 30) when cured, lower viscosity and lower transmission than NOA 170.",
+  "cure": {
+    "mechanisms": [
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "visible_range": {"value": [400.0, 450.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Datasheet gives peak absorption at 365 nm. When used as a coating or exposed to air, cure under nitrogen to avoid a tacky surface from oxygen inhibition."
+  },
+  "refractive_index_liquid": 1.67,
+  "refractive_index_cured": 1.7,
+  "transmission": {
+    "wavelength": {"value": [350.0, 400.0, 450.0, 500.0, 550.0, 600.0, 2000.0], "unit": "nm"},
+    "transmission": [0.577, 0.816, 0.864, 0.882, 0.889, 0.9, 0.9],
+    "source": "tabulated",
+    "note": "Cured film, thickness not stated. Datasheet gives 600-2000 nm as '>90%'; entered as 90% at both 600 and 2000 nm (lower bound), so the dip after 550 nm is an artifact of the bound."
+  },
+  "color": "slightly yellow tinted liquid; cures to a clear film",
+  "viscosity": {"value": 800.0, "unit": "cP"},
+  "viscosity_max": {"value": 900.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 30.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate, polycarbonate"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 90.0, "unit": "deg_C"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-170F-TDS.pdf",
+  "other_properties": {
+    "storage": "cool (5-25 C), dark; if refrigerated, warm to room temperature before use"
+  },
+  "notes": [
+    "Tabulated transmission (88-90% in the visible) is notably lower than NOA 170/170C (~98-99%)."
+  ]
+}

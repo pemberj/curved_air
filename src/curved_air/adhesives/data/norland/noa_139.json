@@ -1,0 +1,60 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 139",
+  "category": "optical",
+  "description": "Low index (1.388 cured), flexible, 865 cps UV/visible curing optical adhesive for glass-to-glass bonding; oxygen inhibited as a coating, cure under nitrogen.",
+  "cure": {
+    "mechanisms": [
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [315.0, 450.0], "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Datasheet gives a single 315-450 nm cure range (extends into the visible). Oxygen inhibited when used as a coating; cure under inert atmosphere (e.g. nitrogen)."
+  },
+  "refractive_index_liquid": 1.37,
+  "refractive_index_cured": 1.388,
+  "transmission": {
+    "wavelength": {"value": [320.0, 325.0, 330.0, 335.0, 340.0, 345.0, 350.0, 355.0, 360.0, 365.0, 370.0, 375.0, 380.0, 385.0, 390.0, 395.0, 400.0, 405.0, 410.0, 415.0, 420.0, 425.0, 430.0, 435.0, 440.0, 445.0, 450.0, 475.0, 500.0, 525.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 725.0, 750.0, 775.0, 800.0, 825.0, 850.0, 875.0, 900.0, 925.0, 950.0, 975.0, 1000.0, 1025.0, 1050.0, 1075.0, 1100.0, 1125.0, 1150.0, 1175.0, 1200.0, 1225.0], "unit": "nm"},
+    "transmission": [0.368, 0.364, 0.37, 0.381, 0.398, 0.42, 0.448, 0.48, 0.519, 0.564, 0.616, 0.663, 0.72, 0.776, 0.844, 0.908, 0.94, 0.959, 0.973, 0.978, 0.984, 0.987, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989, 0.989],
+    "source": "digitized",
+    "note": "Digitized from the datasheet plot (0.2-1.3 um, linear axis); approx. +/-2 %T, +/-5 nm."
+  },
+  "color": "clear",
+  "viscosity": {"value": 865.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 807.0, "unit": "psi"},
+    "modulus": {"value": 14850.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.51,
+    "hardness_shore_d": 45.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate",
+      "note": "adhesion also good"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 90.0, "unit": "deg_C"},
+  "applications": [
+    "glass-to-glass bonding",
+    "low-index optical bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-139-TDS.pdf",
+  "other_properties": {
+    "storage": "cool (5-22 C), dark"
+  },
+  "notes": [
+    "Elongation printed as '51' without units; recorded as 51%.",
+    "No shelf life stated.",
+    "Datasheet states 'ultraviolet or visible light between 315 to 450 nm'."
+  ]
+}

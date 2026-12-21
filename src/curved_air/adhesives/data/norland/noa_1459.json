@@ -1,0 +1,46 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 1459",
+  "category": "optical",
+  "description": "Low refractive index (1.459 cured), medium viscosity (900-1000 cps) UV-curing adhesive for glass-to-glass bonding; soft (Shore D 20).",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 3.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air."
+  },
+  "refractive_index_liquid": 1.439,
+  "refractive_index_cured": 1.459,
+  "color": "clear (liquid)",
+  "viscosity": {"value": 900.0, "unit": "cP"},
+  "viscosity_max": {"value": 1000.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 20.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate"
+    }
+  ],
+  "service_temp_min": {"value": -15.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-1459-TDS.pdf",
+  "notes": [
+    "Temperature range -15 C to 125 C stated for glass bonding.",
+    "No shelf life stated; storage 5-22 C in the dark."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 88",
+  "category": "optical",
+  "description": "Optically clear, 100% solids UV-curing adhesive formulated for low outgassing (low TML/CVCM), cures tack-free in air. Intended for space hardware coatings, sensitive instruments and high-tech component bonding.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 5.0, "unit": "J / cm2"},
+    "oxygen_inhibited": false,
+    "notes": "5 J/cm2 cures a 25-50 um bond. Low oxygen inhibition: cures tack-free in air with sufficient UV. Two-step cure: short precure for alignment, then full cure. Optimum glass adhesion develops after ~1 week aging at RT or 12 h at 50 C."
+  },
+  "refractive_index_liquid": 1.52,
+  "refractive_index_cured": 1.56,
+  "transmission": {
+    "wavelength": {"value": [315.0, 320.0, 325.0, 330.0, 335.0, 340.0, 345.0, 350.0, 355.0, 360.0, 365.0, 370.0, 375.0, 380.0, 385.0, 390.0, 395.0, 400.0, 405.0, 410.0, 415.0, 420.0, 425.0, 430.0, 435.0, 440.0, 445.0, 450.0, 475.0, 500.0, 525.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 725.0, 750.0, 775.0, 800.0, 825.0, 850.0, 875.0, 900.0, 925.0, 950.0, 975.0, 1000.0, 1025.0, 1050.0, 1075.0, 1100.0, 1125.0, 1150.0, 1175.0, 1200.0, 1225.0, 1250.0], "unit": "nm"},
+    "transmission": [0.943, 0.952, 0.963, 0.97, 0.977, 0.983, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987, 0.987],
+    "source": "digitized",
+    "note": "Digitized from the datasheet plot (0.2-1.3 um, linear axis); approx. +/-2 %T, +/-5 nm."
+  },
+  "viscosity": {"value": 250.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 2000.0, "unit": "psi"},
+    "modulus": {"value": 131000.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.41,
+    "hardness_shore_d": 90.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "very good adhesion; optimum after aging"
+    }
+  ],
+  "service_temp_min": {"value": -60.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 90.0, "unit": "deg_C"},
+  "shelf_life": {"value": 8.0, "unit": "month"},
+  "applications": [
+    "space hardware coatings",
+    "bonding of computer components",
+    "sensitive instruments",
+    "coating sensitive components"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-88-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "outgassing_tml": {"value": 1.07, "unit": "%"},
+    "outgassing_cvcm": "<0.01 %",
+    "dielectric_constant_1mhz": 4.06,
+    "dielectric_strength": {"value": 457.0, "unit": "V / mil"},
+    "dissipation_factor_1mhz": 0.0341,
+    "volume_resistivity": {"value": 685000000000000.0, "unit": "Ohm cm"},
+    "surface_resistivity": {"value": 3710000000000.0, "unit": "MOhm"},
+    "debond": "methylene chloride soak (usually overnight), after precure",
+    "storage": "cool (5-25 C), dark, original container"
+  },
+  "notes": [
+    "Service temperature -15 C to 60 C before aging, -60 C to 90 C after aging; in some cases up to 125 C as a film or coating.",
+    "Dielectric constant printed as '4..06' (typo, recorded as 4.06).",
+    "Text typos: 'log wavelength' (long), 'lot Total Mass Loss' (low), 'shore pre-cure' (short)."
+  ]
+}

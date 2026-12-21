@@ -1,0 +1,23 @@
+{
+  "manufacturer": "Norland",
+  "name": "IML 150",
+  "category": "other",
+  "description": "Non-curing, low-viscosity liquid monomer index matching fluid (nD 1.52) for temporary fiber splicing with the Norland Optical Splice; removable with acetone, unlike silicone matching gels.",
+  "cure": {
+    "notes": "Does not cure; always remains a liquid."
+  },
+  "refractive_index_liquid": 1.52,
+  "color": "light yellow liquid",
+  "viscosity": {"value": 100.0, "unit": "cP"},
+  "mechanical": {},
+  "applications": [
+    "index matching for temporary optical fiber splicing (Norland Optical Splice)"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NP-IML-150-TDS.pdf",
+  "other_properties": {
+    "removal": "acetone"
+  },
+  "notes": [
+    "Refractive index given as nD (589 nm)."
+  ]
+}

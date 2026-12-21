@@ -1,0 +1,49 @@
+{
+  "manufacturer": "Norland",
+  "name": "NBA 108",
+  "category": "blocking",
+  "description": "UV-curing temporary lens blocking adhesive for polishing processes with heavy liquid use or heavy grinding (water-resistant); low shrinkage/strain. Debonds in acetone or by heating to 80-100 C.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [350.0, 380.0], "unit": "nm"},
+    "energy_full_cure": {"value": 5.0, "unit": "J / cm2"},
+    "notes": "Cures in minutes at room temperature under long-wave UV (mercury, sun lamps, black lights, xenon); cures only by UV."
+  },
+  "refractive_index_liquid": 1.48,
+  "refractive_index_cured": 1.51,
+  "viscosity": {"value": 550.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 101.0, "unit": "psi"},
+    "modulus": {"value": 710.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.18,
+    "hardness_shore_d": 25.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "unknown",
+      "material": "lenses"
+    },
+    {
+      "substrate": "metal",
+      "rating": "unknown",
+      "material": "metal polishing mounts/blocks"
+    }
+  ],
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "temporary lens blocking to metal polishing mounts"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NP-NBA-108-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "immerse in acetone (time depends on area); or heat to 80-100 C then clean in detergent/water",
+    "shrinkage": "formulated for low shrinkage and low strain (no value given)",
+    "storage": "original container away from UV; at least 6 months shelf life guaranteed at shipment"
+  },
+  "notes": [
+    "Datasheet says to clean parts in 'the detergent/water solution' after heat debonding although no detergent debond is described for this product (text carried over from NBA 107)."
+  ]
+}

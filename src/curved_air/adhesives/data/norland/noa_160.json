@@ -1,0 +1,44 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 160",
+  "category": "optical",
+  "description": "High index (1.60 cured), high viscosity (2000 cps) UV-curing adhesive for glass-to-glass bonding.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [315.0, 395.0], "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "oxygen_inhibited": true,
+    "notes": "Surface stays tacky in air due to oxygen inhibition; cure under nitrogen/inert atmosphere when used as a coating or exposed to air."
+  },
+  "refractive_index_liquid": 1.58,
+  "refractive_index_cured": 1.6,
+  "transmission": {
+    "wavelength": {"value": [350.0, 450.0, 500.0, 550.0, 650.0, 750.0, 1000.0, 1500.0, 2000.0], "unit": "nm"},
+    "transmission": [0.9, 0.961, 0.965, 0.968, 0.972, 0.974, 0.975, 0.99, 0.99],
+    "source": "tabulated",
+    "thickness": {"value": 25.4, "unit": "um"},
+    "note": "Tabulated in datasheet, 1 mil (25.4 um) film."
+  },
+  "color": "clear",
+  "viscosity": {"value": 2000.0, "unit": "cP"},
+  "mechanical": {},
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for glass-to-glass bonding"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "cellulose acetate butyrate"
+    }
+  ],
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass-to-glass bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-160-TDS.pdf"
+}

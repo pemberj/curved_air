@@ -1,0 +1,69 @@
+{
+  "manufacturer": "Norland",
+  "name": "NEA 123SHGA",
+  "category": "electronic",
+  "description": "Low-outgassing thixotropic UV-curing adhesive (55,000-70,000 cps) with latent heat catalyst; lower-viscosity counterpart of NEA 123HGA with excellent adhesion to glass and metals.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 390.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven"
+      }
+    ],
+    "oxygen_inhibited": false,
+    "secondary_heat_cure_required": false,
+    "notes": "Cures tack free in seconds under UV. Approx. cure times: Opticure LED 200 10-60 s at 1/2 in; Opticure UV/VIS Wand 12-70 s at 1/2 in; Bench Mount Lamp 40 min at 6 in. Latent heat catalyst cures shadowed areas; heat cure not required if all adhesive gets proper UV exposure. Below 70 C curing is not practical. Heating previously UV-cured material is harmless and generally lowers outgassing. Thermal cure is not oxygen-inhibited at 125 C, but near 80 C the air-exposed surface may stay tacky; nitrogen allows tack-free low-temperature cure. Cure is strongly exothermic; let parts cool before testing."
+  },
+  "viscosity": {"value": 55000.0, "unit": "cP"},
+  "viscosity_max": {"value": 70000.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_d": 80.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "excellent",
+      "material": "glass, silica"
+    },
+    {
+      "substrate": "metal",
+      "rating": "excellent",
+      "material": "stainless steel, aluminum, copper, metals in general"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "fair",
+      "material": "polypropylene, polycarbonate, acrylics, vinyl, polyacetal (Delrin)",
+      "note": "datasheet: 'fair to good'"
+    }
+  ],
+  "applications": [
+    "wire tacking",
+    "chip capacitor bonding",
+    "coil termination",
+    "tamper proofing adjustable components"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NEA-123SHGA-TDS.pdf",
+  "other_properties": {
+    "rheology": "thixotropic paste",
+    "debond": "uncured: acetone or alcohol wipe; cured: pry off with knife edge or soak in 90:10 methylene chloride:methanol",
+    "storage": "cool, dark, original container; do not freeze; never expose bulk to heat or UV (violent exotherm)"
+  },
+  "notes": [
+    "Datasheet properties table lists only viscosity and hardness; no outgassing numbers, UV energy or service temperature given despite 'low outgassing' claim.",
+    "Caution text misnames product as '12SHGA'.",
+    "Storage: refrigeration ideal but not generally necessary; warm to room temperature before use."
+  ]
+}

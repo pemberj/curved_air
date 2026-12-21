@@ -1,0 +1,46 @@
+{
+  "manufacturer": "Norland",
+  "name": "NBA 110",
+  "category": "blocking",
+  "description": "High-viscosity (35,000-40,000 cps) UV-curing temporary lens blocking adhesive for wet/heavy-grinding polishing; elastomeric (Shore A 80). Releases as a solid film in 80-90 C water.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [350.0, 380.0], "unit": "nm"},
+    "energy_full_cure": {"value": 5.0, "unit": "J / cm2"},
+    "notes": "Cures in minutes at room temperature under long-wave UV (mercury, sun lamps, black lights, xenon); cures only by UV."
+  },
+  "viscosity": {"value": 35000.0, "unit": "cP"},
+  "viscosity_max": {"value": 40000.0, "unit": "cP"},
+  "mechanical": {
+    "hardness_shore_a": 80.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "unknown",
+      "material": "lenses"
+    },
+    {
+      "substrate": "metal",
+      "rating": "unknown",
+      "material": "metal polishing mounts/blocks"
+    }
+  ],
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "temporary lens blocking to metal polishing mounts"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NP-NBA-110-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "immerse in water heated to 80-90 C; releases as a solid film. Dry heating to ~90 C requires manual film separation",
+    "shrinkage": "formulated for low shrinkage and low strain (no value given)",
+    "storage": "original container away from UV; at least 6 months shelf life guaranteed at shipment"
+  },
+  "notes": [
+    "Datasheet typo: 'heating between 90 C'.",
+    "No refractive index or tensile data given."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 161H",
+  "category": "optical",
+  "description": "High index (1.61 cured), low viscosity adhesive curing by UV, visible (blue-violet) light or heat (latent catalyst); for bonding glass or plastic, -125 to 125 C.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv",
+      "visible"
+    ],
+    "uv_range": {"value": [315.0, 400.0], "unit": "nm"},
+    "visible_range": {"value": [400.0, 450.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 6.0, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven; faster with infrared ovens"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"}
+      }
+    ],
+    "secondary_heat_cure_required": false,
+    "notes": "Peak absorption at 325, 365 and 400 nm; minor absorption at 410 and 420 nm. Areas in contact with air cure tacky unless exposed to UV light or given the 125 C cure. Latent heat catalyst cures shadowed areas; below 80 C it will not activate. Heat cure brings partially cured adhesive to full properties but is not required if all adhesive receives proper exposure."
+  },
+  "refractive_index_liquid": 1.59,
+  "refractive_index_cured": 1.61,
+  "transmission": {
+    "wavelength": {"value": [300.0, 350.0, 450.0, 500.0, 550.0, 650.0, 700.0, 750.0], "unit": "nm"},
+    "transmission": [0.194, 0.584, 0.866, 0.876, 0.882, 0.888, 0.89, 0.892],
+    "source": "tabulated",
+    "thickness": {"value": 25.4, "unit": "um"},
+    "note": "Tabulated in datasheet, 1 mil (25.4 um) film."
+  },
+  "viscosity": {"value": 200.0, "unit": "cP"},
+  "viscosity_max": {"value": 300.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 72.0, "unit": "psi"},
+    "modulus": {"value": 1040.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.061,
+    "hardness_shore_d": 60.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "recommended for bonding glass"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "note": "recommended for bonding plastic"
+    }
+  ],
+  "service_temp_min": {"value": -125.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 12.0, "unit": "month"},
+  "applications": [
+    "glass bonding",
+    "plastic bonding",
+    "high-index optical bonding"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NOA-161H-TDS.pdf",
+  "notes": [
+    "Mechanical values recorded as printed; modulus 1,040 psi / tensile 72 psi look very low for a Shore D 60 material."
+  ]
+}

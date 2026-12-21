@@ -1,0 +1,83 @@
+{
+  "manufacturer": "Norland",
+  "name": "NEA 121",
+  "category": "electronic",
+  "description": "Low-viscosity (300 cps) UV-curing electronic adhesive with a latent heat catalyst for shadowed areas; cures tack free in seconds to a tough, resilient polymer for tacking, sealing and bonding precision components and wires.",
+  "cure": {
+    "mechanisms": [
+      "heat",
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 380.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 3.0, "unit": "J / cm2"},
+    "heat_schedules": [
+      {
+        "temperature": {"value": 125.0, "unit": "deg_C"},
+        "time": {"value": 10.0, "unit": "min"},
+        "note": "convection oven"
+      },
+      {
+        "temperature": {"value": 80.0, "unit": "deg_C"},
+        "time": {"value": 180.0, "unit": "min"},
+        "note": "convection oven"
+      }
+    ],
+    "oxygen_inhibited": false,
+    "secondary_heat_cure_required": false,
+    "notes": "Cures tack free in seconds under UV. Approx. cure times: Opticure LED 200 5-10 s at 1/2 in; Opticure UV/VIS Wand 6-12 s at 1/2 in; Bench Mount Lamp 25 min at 6 in. Latent heat catalyst cures shadowed areas; heat cure not required if all adhesive gets proper UV exposure. Temperatures below 60 C will not appreciably activate the catalyst. Cure is strongly exothermic; let parts cool before testing."
+  },
+  "viscosity": {"value": 300.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 3500.0, "unit": "psi"},
+    "modulus": {"value": 160000.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.3,
+    "hardness_shore_d": 85.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "good"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good"
+    },
+    {
+      "substrate": "pcb",
+      "rating": "good"
+    },
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "note": "'many plastics'"
+    }
+  ],
+  "service_temp_min": {"value": -150.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 150.0, "unit": "deg_C"},
+  "applications": [
+    "wire tacking",
+    "chip capacitor bonding",
+    "coil termination",
+    "head gimbal assembly bonding",
+    "tamper proofing adjustable components"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NEA-121-TDS.pdf",
+  "other_properties": {
+    "form": "low viscosity liquid",
+    "outgassing_tml": {"value": 3.14, "unit": "%"},
+    "outgassing_cvcm": {"value": 0.41, "unit": "%"},
+    "dielectric_constant_1mhz": 4.04,
+    "dissipation_factor_1mhz": 0.045,
+    "volume_resistivity": {"value": 1000000000000000.0, "unit": "Ohm cm"},
+    "surface_resistivity": {"value": 10000000000.0, "unit": "MOhm"},
+    "dielectric_strength": {"value": 980.0, "unit": "V / mil"},
+    "arc_resistance": {"value": 95.0, "unit": "s"},
+    "debond": "uncured: acetone or alcohol wipe; cured: pry off with knife edge or soak in 90:10 methylene chloride:methanol",
+    "storage": "cool, dark, original container; do not freeze; never expose bulk to heat or UV (violent exotherm)"
+  },
+  "notes": [
+    "Datasheet table labels Total Mass Loss as 'TMP' (typo for TML); outgassing test method not stated.",
+    "surface_resistivity: datasheet value '10 x 10^9 as printed (= 1.0e10)'"
+  ]
+}

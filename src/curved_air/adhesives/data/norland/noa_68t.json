@@ -1,0 +1,66 @@
+{
+  "manufacturer": "Norland",
+  "name": "NOA 68T",
+  "category": "optical",
+  "description": "High-viscosity (20,000-25,000 cps) version of NOA 68: clear, flexible UV-curing adhesive with improved adhesion to plastics, glass and metal, suitable for screen printing onto substrates.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [350.0, 380.0], "unit": "nm"},
+    "energy_full_cure": {"value": 4.5, "unit": "J / cm2"},
+    "notes": "100 W Hg spot at 6\": 15 s precure / 5 min full; 2x15 W black lights at 3\": 60 s / 20 min (1-10 mil). Opticure LED 200 or UV/Vis Wand at 1/2\": 5-15 s. At least one substrate must transmit UV. Optimum glass adhesion develops after ~1 week aging at RT or 12 h at 50 C."
+  },
+  "refractive_index_liquid": 1.51,
+  "refractive_index_cured": 1.54,
+  "transmission": {
+    "wavelength": {"value": [320.0, 325.0, 330.0, 335.0, 340.0, 345.0, 350.0, 355.0, 360.0, 365.0, 370.0, 375.0, 380.0, 385.0, 390.0, 395.0, 400.0, 405.0, 410.0, 415.0, 420.0, 425.0, 430.0, 435.0, 440.0, 445.0, 450.0, 475.0, 500.0, 525.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 725.0, 750.0, 775.0, 800.0, 825.0, 850.0, 875.0, 900.0, 925.0, 950.0, 975.0, 1000.0, 1025.0, 1050.0, 1075.0, 1100.0, 1125.0, 1150.0, 1175.0, 1200.0, 1225.0], "unit": "nm"},
+    "transmission": [0.209, 0.213, 0.221, 0.233, 0.248, 0.269, 0.292, 0.322, 0.364, 0.415, 0.469, 0.552, 0.637, 0.713, 0.781, 0.839, 0.873, 0.901, 0.923, 0.935, 0.949, 0.96, 0.97, 0.977, 0.981, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984, 0.984],
+    "source": "digitized",
+    "note": "Digitized from the datasheet plot (0.2-1.3 um, linear axis); approx. +/-2 %T, +/-5 nm."
+  },
+  "color": "clear, colorless",
+  "viscosity": {"value": 20000.0, "unit": "cP"},
+  "viscosity_max": {"value": 25000.0, "unit": "cP"},
+  "mechanical": {
+    "tensile_strength": {"value": 714.0, "unit": "psi"},
+    "modulus": {"value": 12400.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.59,
+    "hardness_shore_d": 50.0
+  },
+  "adhesion": [
+    {
+      "substrate": "plastic",
+      "rating": "good",
+      "material": "acrylic, polycarbonate, cellulose acetate butyrate",
+      "note": "designed for improved adhesion to plastics"
+    },
+    {
+      "substrate": "glass",
+      "rating": "good",
+      "note": "optimum after aging"
+    },
+    {
+      "substrate": "metal",
+      "rating": "good"
+    }
+  ],
+  "service_temp_min": {"value": -80.0, "unit": "deg_C"},
+  "service_temp_max": {"value": 125.0, "unit": "deg_C"},
+  "shelf_life": {"value": 8.0, "unit": "month"},
+  "applications": [
+    "compound plastic lenses",
+    "laminating polarizing film",
+    "mounting plastic lenses in metal or plastic mounts",
+    "cover glasses",
+    "screen printing"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/02/NOA-68T-TDS.pdf",
+  "other_properties": {
+    "solids": {"value": 100.0, "unit": "%"},
+    "debond": "methylene chloride soak (overnight if only precured); attacks many plastics"
+  },
+  "notes": [
+    "Aged glass bonds: -80 C to 90 C; non-aged glass and plastic bonds: -15 C to 60 C; up to 125 C in some cases as a film or coating."
+  ]
+}

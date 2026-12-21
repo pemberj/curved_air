@@ -1,0 +1,52 @@
+{
+  "manufacturer": "Norland",
+  "name": "UVS 91",
+  "category": "other",
+  "description": "Screenable, solventless one-part UV-curing paste sealant designed for perimeter sealing of liquid crystal displays; non-reactive with liquid crystal chemistry, low moisture permeability.",
+  "cure": {
+    "mechanisms": [
+      "uv"
+    ],
+    "uv_range": {"value": [320.0, 380.0], "unit": "nm"},
+    "peak_sensitivity": {"value": 365.0, "unit": "nm"},
+    "energy_full_cure": {"value": 4.5, "unit": "J / cm2"},
+    "oxygen_inhibited": false,
+    "notes": "Cures 5-10 s under a 1000-1500 W medium pressure mercury lamp at 4-6 in (conveyor ~12 ft/min), or ~5 min with a 100 W mercury spot lamp at 12 in. Over-exposure does not harm the adhesive. Air-exposed areas cure non-tacky."
+  },
+  "mechanical": {
+    "tensile_strength": {"value": 2900.0, "unit": "psi"},
+    "modulus": {"value": 45000.0, "unit": "psi"},
+    "fractional_elongation_at_failure": 0.58,
+    "hardness_shore_d": 55.0
+  },
+  "adhesion": [
+    {
+      "substrate": "glass",
+      "rating": "excellent",
+      "strength": {"value": 850.0, "unit": "psi"},
+      "test": "shear, glass to glass",
+      "note": "advantages list claims 'excellent adhesion' (substrate unspecified)"
+    },
+    {
+      "substrate": "other",
+      "rating": "unknown",
+      "material": "metal oxide coated glass",
+      "note": "screened onto clear glass or metal oxide surfaces; no primer required"
+    }
+  ],
+  "applications": [
+    "LCD perimeter sealing"
+  ],
+  "datasheet_url": "https://norlandproducts.com/wp-content/uploads/2025/03/NP-UVS-91-TDS.pdf",
+  "other_properties": {
+    "water_absorption_24h_50c": {"value": 0.14, "unit": "%"},
+    "rheology": "shear-thinning screenable paste (viscosity vs shear rate plotted only)",
+    "screen_recommendation": "350-400 mesh polyester",
+    "liquid_crystal_compatibility": "no contamination of undoped ester LC cells under 100 C accelerated aging (plot)",
+    "cleanup": "acetone or trichloroethylene"
+  },
+  "notes": [
+    "Datasheet typo: 'ultraviolent light'.",
+    "No viscosity value tabulated; only a viscosity vs shear-rate plot."
+  ]
+}
