@@ -1,7 +1,7 @@
 #! uv run streamlit run
-
 from itertools import cycle
 from pathlib import Path
+from typing import overload
 
 import cv2
 import matplotlib.pyplot as plt
@@ -105,11 +105,30 @@ def PSF(
     return gaussian / np.sum(gaussian)
 
 
+@overload
 def photon_flux(
     magnitude: ScalarQuantity = 10 * u.mag,
     wavelengths: ArrayQuantity | None = None,
     temperature: ScalarQuantity = 7000 * u.K,
-) -> NDArray:
+    return_dlambda: bool = False,
+) -> NDArray: ...
+
+
+@overload
+def photon_flux(
+    magnitude: ScalarQuantity = 10 * u.mag,
+    wavelengths: ArrayQuantity | None = None,
+    temperature: ScalarQuantity = 7000 * u.K,
+    return_dlambda: bool = True,
+) -> tuple[NDArray, NDArray]: ...
+
+
+def photon_flux(
+    magnitude: ScalarQuantity = 10 * u.mag,
+    wavelengths: ArrayQuantity | None = None,
+    temperature: ScalarQuantity = 7000 * u.K,
+    return_dlambda: bool = False,
+) -> NDArray | tuple[NDArray, NDArray]:
     """
     A simple calculation of the photon flux from a star of a given magnitude.
     Uses standard value of V-band flux for m=0 star from Bessel 1979
@@ -118,18 +137,21 @@ def photon_flux(
     https://lweb.cfa.harvard.edu/~dfabricant/huchra/ay145/mags.html
 
     TODO: Make this more accurate by using the actual bandpass of the filter?
-    TODO: Make this variable with spectral type!
     """
 
     if wavelengths is None:
-        np.linspace(380, 950, 100) * u.nm
+        wavelengths: ArrayQuantity = np.linspace(380, 950, 100) * u.nm
 
     assert isinstance(wavelengths, Quantity)
 
-    dlambda = (wavelengths[1].value - wavelengths[0].value) * u.nm
+    # Width of each wavelength bin; np.gradient also handles non-uniform grids. The end
+    # bins are halved so that summing over bins matches trapezoidal integration over
+    # exactly the requested wavelength range.
+    dlambda: ArrayQuantity = np.gradient(wavelengths).to(u.nm)
+    dlambda[[0, -1]] /= 2
 
     # Calculating the blackbody radiation of the observed star over the full wavelenghth
-    # range and converting to photon/s/m²/sr
+    # range and converting to photon/s/m²/sr per wavelength bin
     bb = BlackBody(temperature)
     bbJy: ArrayQuantity = bb(wavelengths).to(u.Jy / u.sr)
     bbPh: ArrayQuantity = (
@@ -140,35 +162,39 @@ def photon_flux(
         * dlambda
     )
 
-    # The same calculation but only for the V band, this will be used to scale the flux
-    # V band wavelength range and spacing between wavelengths
-    wave_V: ArrayQuantity = np.arange(492, 580, dlambda.to(u.nm).value) * u.nm
+    # The same calculation but only for the V band, this will be used to scale the flux.
+    # Uses its own fine, fixed grid so the normalisation does not depend on the
+    # resolution of the input wavelengths.
+    wave_V: ArrayQuantity = np.linspace(507, 595, 500) * u.nm
     bbJy_V: ArrayQuantity = bb(wave_V).to(u.Jy / u.sr)
-    bbPh_V: ArrayQuantity = np.sum(
+    bbPh_V: ScalarQuantity = np.trapezoid(
         bbJy_V.to(
             u.photon / u.s / u.m**2 / u.nm / u.sr,
             equivalencies=u.spectral_density(wave_V),
-        )
-        * dlambda
+        ),
+        wave_V,
     )
 
     # Reference flux for a magnitude 0 star in the V band
     ref_V: ScalarQuantity = band_properties["V"]["standard_flux"]
 
     # Scaling the flux from the blackbody function -> units: photon/s/m²
-    ref_V_ph: ScalarQuantity = np.sum(
+    ref_V_ph: ScalarQuantity = np.trapezoid(
         ref_V.to(
             u.photon / u.s / u.m**2 / u.nm,
             equivalencies=u.spectral_density(wave_V),
-        )
-        * dlambda
+        ),
+        wave_V,
     )
 
     scaler = ref_V_ph / bbPh_V
     bbPh_scaled = bbPh * scaler
 
+    if return_dlambda:
+        return bbPh_scaled * 10 ** (-0.4 * magnitude.value), dlambda
+
     # Adjusting the flux for the correct apparent magnitude
-    return bbPh_scaled * 10 ** (magnitude.value / -2.512)
+    return bbPh_scaled * 10 ** (-0.4 * magnitude.value)
 
 
 def telescope_area(
@@ -617,17 +643,18 @@ with settings_column:
 
         with st.popover("Show blackbody spectrum"):
             wavelengths: ArrayQuantity = np.linspace(380, 950, 30) * u.nm
-            blackbody_flux: NDArray = photon_flux(
+            blackbody_flux, dlambda = photon_flux(
                 magnitude=st.session_state.get("stellar_magnitude", 10.0) * u.mag,
                 wavelengths=wavelengths,
                 temperature=st.session_state.get("stellar_temperature", 5777) * u.K,
+                return_dlambda=True,
             )
 
             fig: go.Figure = go.Figure()
             fig.add_trace(
                 trace=go.Scatter(
                     x=wavelengths.to(u.nm).value,
-                    y=blackbody_flux,
+                    y=blackbody_flux / dlambda,
                     mode="lines",
                 )
             )
@@ -635,7 +662,7 @@ with settings_column:
             fig.update_layout(
                 title=f"Blackbody spectrum T={st.session_state.get('stellar_temperature', 5777)} K",
                 xaxis_title="Wavelength (nm)",
-                yaxis_title="Blackbody flux (photons/s/m²)",
+                yaxis_title="Blackbody flux (photons/s/m²/nm)",
             )
 
             st.plotly_chart(fig)
