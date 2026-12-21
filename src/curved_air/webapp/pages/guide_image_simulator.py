@@ -25,6 +25,8 @@ plt.style.use(plot_style)
 SCRIPT_PATH: Path = Path(__file__).parent
 DATA_PATH: Path = SCRIPT_PATH / ".." / ".." / "data"
 
+DEFAULT_DETECTOR: str = "Sony IMX265 (CMOS)"
+
 
 # This dictionary provides a reference for the absolute flux of magnitude 0 stars across
 # several bands. There is probably a better way to do this...
@@ -376,7 +378,7 @@ def simulate_image(
     telescope_mirror_reflectivity: Path | str | float = 0.9,
     guide_focal_ratio: float = 3.5,
     guiding_split: Path | str | float = 0.05,
-    detector: Detector = CMOS_DETECTORS["Sony IMX174 (CMOS)"],
+    detector: Detector = CMOS_DETECTORS[DEFAULT_DETECTOR],
     image_size: int = 44,
     centroid_ROI: int = 30,
     fibre_size: float | ScalarQuantity | None = None,
@@ -600,6 +602,7 @@ with settings_column:
                 value=10.0,
                 step=0.1,
                 width=200,
+                format="%.3g",
                 key="stellar_magnitude",
             )
 
@@ -607,7 +610,7 @@ with settings_column:
             st.number_input(
                 "Blackbody temperature (K)",
                 value=5777,
-                step=1,
+                step=100,
                 width=200,
                 key="stellar_temperature",
             )
@@ -648,6 +651,7 @@ with settings_column:
                 step=0.1,
                 default_unit="arcsec",
                 possible_units=["arcsec", "arcmin", "mrad", "degree"],
+                format="%.3g",
                 key="seeing_fwhm",
             )
 
@@ -662,6 +666,7 @@ with settings_column:
                 step=0.1,
                 default_unit="m",
                 possible_units=["mm", "cm", "m"],
+                format="%.3g",
                 key="telescope_diameter",
             )
 
@@ -672,6 +677,7 @@ with settings_column:
                 step=0.1,
                 default_unit="m",
                 possible_units=["mm", "cm", "m"],
+                format="%.3g",
                 key="telescope_secondary_diameter",
             )
 
@@ -745,6 +751,7 @@ with settings_column:
                 value=3.5,
                 step=0.1,
                 width=200,
+                format="%.3g",
                 key="guide_focal_ratio",
             )
 
@@ -762,6 +769,7 @@ with settings_column:
                 min_value=0.0,
                 value=10.0,
                 step=0.1,
+                format="%.3g",
                 default_unit="µm",
                 possible_units=["µm", "mm"],
                 key="psf_fwhm",
@@ -775,6 +783,7 @@ with settings_column:
                 value=0.05,
                 step=0.01,
                 width=200,
+                format="%.3g",
                 key="guiding_split",
                 help="The fraction of light to be sent to the guide camera",
             )
@@ -782,9 +791,10 @@ with settings_column:
             st_quantity_input(
                 "Exposure time",
                 min_value=0.01,
-                value=0.25,
+                value=0.1,
                 default_unit="s",
                 possible_units=["ms", "s", "m"],
+                format="%.3g",
                 key="exposure_time",
             )
 
@@ -792,7 +802,7 @@ with settings_column:
         st.selectbox(
             "Detector",
             options=[*list(CMOS_DETECTORS), "Custom"],
-            index=list(CMOS_DETECTORS).index("Sony IMX174 (CMOS)"),
+            index=list(CMOS_DETECTORS).index(DEFAULT_DETECTOR),
             width=400,
             key="detector_preset",
         )
@@ -804,7 +814,7 @@ with settings_column:
                 st.error(
                     f"Detector {st.session_state['detector_preset']} not found in DETECTORS."
                 )
-                detector: Detector = CMOS_DETECTORS["Sony IMX174 (CMOS)"]
+                detector: Detector = CMOS_DETECTORS[DEFAULT_DETECTOR]
 
             st.session_state["detector"] = detector
 
@@ -879,8 +889,9 @@ with settings_column:
                 custom_pixel_size: float = st.number_input(
                     "Pixel size (µm)",
                     min_value=0.0,
-                    value=st.session_state.detector.pixel_size.to(u.micron).value,
+                    value=st.session_state["detector"].pixel_size.to(u.micron).value,
                     step=0.01,
+                    format="%.3g",
                     width=200,
                 )
 
@@ -888,8 +899,9 @@ with settings_column:
                 custom_gain: float = st.number_input(
                     "Gain (e¯/photon)",
                     min_value=0.0,
-                    value=st.session_state.detector.gain.to(1 / u.photon).value,
+                    value=st.session_state["detector"].gain.to(1 / u.photon).value,
                     step=0.1,
+                    format="%.3g",
                     width=200,
                 )
 
@@ -897,8 +909,9 @@ with settings_column:
                 custom_read_noise: float = st.number_input(
                     "Read noise (e¯)",
                     min_value=0.0,
-                    value=st.session_state.detector.read_noise.to(u.electron).value,
+                    value=st.session_state["detector"].read_noise.to(u.electron).value,
                     step=0.1,
+                    format="%.3g",
                     width=200,
                 )
 
@@ -906,10 +919,11 @@ with settings_column:
                 custom_dark_noise: float = st.number_input(
                     "Dark noise (e¯/s)",
                     min_value=0.0,
-                    value=st.session_state.detector.dark_noise.to(
-                        u.electron / u.second
-                    ).value,
+                    value=st.session_state["detector"]
+                    .dark_noise.to(u.electron / u.second)
+                    .value,
                     step=0.1,
+                    format="%.3g",
                     width=200,
                 )
 
@@ -919,12 +933,13 @@ with settings_column:
                 custom_qe = st.number_input(
                     "Quantum efficiency (flat)",
                     min_value=0.0,
-                    value=st.session_state.detector.QE
-                    if isinstance(st.session_state.detector.QE, (int, float))
+                    value=st.session_state["detector"].QE
+                    if isinstance(st.session_state["detector"].QE, (int, float))
                     else 0.8,
                     step=0.01,
                     max_value=1.0,
                     width=200,
+                    format="%.3g",
                     disabled=st.session_state.get("custom_qe", False),
                 )
 
@@ -946,7 +961,7 @@ with settings_column:
             )
 
     with st.expander("Image settings", expanded=True):
-        cols = cycle(st.columns(4))
+        cols = cycle(st.columns(2))
 
         with next(cols):
             st.number_input(
@@ -979,9 +994,10 @@ with settings_column:
                 "Fibre size",
                 min_value=0.0,
                 value=40.0,
-                step=0.1,
+                step=5.0,
                 default_unit="µm",
                 possible_units=["µm", "mm"],
+                format="%.3g",
                 disabled=not st.session_state.get("show_fibre_overlay", False),
                 key="fibre_size",
             )

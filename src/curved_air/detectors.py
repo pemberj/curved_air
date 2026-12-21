@@ -195,7 +195,7 @@ IMX265 = Detector(
     gain=1 / u.photon,
     dark_noise=3.2 * u.electron / u.second,
     read_noise=2.2 * u.electron,
-    QE=Path(__file__).parent / ".." / "data" / "IMX265_QE.csv",
+    QE=Path(__file__).parent / "data" / "IMX265_QE.csv",
 )
 
 IMX174 = Detector(
