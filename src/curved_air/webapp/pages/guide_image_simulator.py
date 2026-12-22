@@ -1,4 +1,5 @@
 #! uv run streamlit run
+
 from itertools import cycle
 from pathlib import Path
 from typing import overload
@@ -593,14 +594,14 @@ st.title("Guide Image Simulator")
 
 with st.expander("About this tool", expanded=False):
     f"""
-    This tool generates simulated images for a telescope guiding system.
+    This tool generates images from a simulated telescope guiding system.
 
     You can use this tool for top-level design and specification of a guiding system,
     given target stars of different spectral type and brightness. The script takes into
-    account the telescope size, number of mirrors, mirror coating, focal ratio,
-    detector, and other parameters to compute a simulated image of a star on the guide
-    detector. The simulated image is displayed with an overlay showing the true and
-    computed centroid of the star image.
+    account the telescope size, number of mirror reflections, mirror coatings, seeing
+    quality, guide focal ratio, detector, and other parameters to compute a simulated
+    image of a star on the guide detector. The simulated image is displayed with an
+    overlay showing the true and computed centroid of the star image.
 
     Currently this tool only simulates with a set wavelength range of 380-950 nm. Please
     get in contact if you would like to see this configurable to extend to other
@@ -713,7 +714,6 @@ with settings_column:
                 "Number of mirrors",
                 min_value=1,
                 value=3,
-                step=1,
                 width=200,
                 key="telescope_num_mirrors",
             )
@@ -772,24 +772,32 @@ with settings_column:
         cols = cycle(st.columns(2))
 
         with next(cols):
-            st.number_input(
-                "Guide system focal ratio",
-                min_value=0.1,
-                value=3.5,
-                step=0.1,
-                width=200,
-                format="%.3g",
-                key="guide_focal_ratio",
-            )
-
-            st.session_state["guide_plate_scale"] = (
-                1
-                * u.radian
-                / (
-                    st.session_state["telescope_diameter"]
-                    * st.session_state["guide_focal_ratio"]
+            subcols = st.columns(2)
+            with subcols[0]:
+                st.number_input(
+                    "Guide system focal ratio",
+                    min_value=0.1,
+                    value=3.5,
+                    step=0.1,
+                    width=200,
+                    format="%.3g",
+                    key="guide_focal_ratio",
                 )
-            ).to(u.arcsec / u.um)
+
+                with subcols[1]:
+                    st.session_state["guide_plate_scale"] = (
+                        1
+                        * u.radian
+                        / (
+                            st.session_state["telescope_diameter"]
+                            * st.session_state["guide_focal_ratio"]
+                        )
+                    ).to(u.arcsec / u.um)
+
+                    st.metric(
+                        "Guide plate scale",
+                        value=f'{st.session_state["guide_plate_scale"].value:.3g}"/um',
+                    )
 
             st_quantity_input(
                 "PSF size (FWHM)",
@@ -807,12 +815,12 @@ with settings_column:
                 "Guiding split",
                 min_value=0.0,
                 max_value=1.0,
-                value=0.05,
+                value=0.03,
                 step=0.01,
                 width=200,
                 format="%.3g",
                 key="guiding_split",
-                help="The fraction of light to be sent to the guide camera",
+                help="The fractional split of light to be sent to the guide camera",
             )
 
             st_quantity_input(
