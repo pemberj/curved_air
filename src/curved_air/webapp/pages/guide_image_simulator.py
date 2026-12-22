@@ -8,6 +8,7 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 from astropy import units as u
 from astropy.modeling.models import BlackBody
@@ -407,9 +408,7 @@ def simulate_image(
     guiding_split: Path | str | float = 0.05,
     detector: Detector = CMOS_DETECTORS[DEFAULT_DETECTOR],
     image_size: int = 44,
-    centroid_ROI: int = 30,
-    fibre_size: float | ScalarQuantity | None = None,
-) -> plt.Figure:
+) -> NDArray:
     """
     The main script.
 
@@ -441,9 +440,6 @@ def simulate_image(
 
     if isinstance(secondary_diameter, int | float):
         secondary_diameter *= u.meter
-
-    if isinstance(fibre_size, int | float):
-        fibre_size *= u.micron
 
     wavelengths: ArrayQuantity = np.linspace(380, 950, 100) * u.nm
 
@@ -517,24 +513,47 @@ def simulate_image(
 
     exposure -= np.median(dark) + np.median(read)
 
-    fig: plt.Figure = plt.figure()
+    return exposure
+
+
+def plot_image_mpl(
+    image_array: NDArray,
+    fig: plt.Figure | None = None,
+    centroid_ROI_pixels: int = 30,
+    fibre_size_pixels: float | None = None,
+) -> plt.Figure:
+    """
+    The main script.
+
+    Simulates a star image on a detector, with all of the relevant parameters
+    describing the brightness of the star, the telescope, the detector, etc.,
+    and then computes the centroid of the resulting image.
+    """
+
+    if fig is None:
+        fig: plt.Figure = plt.figure()
+
     ax: plt.Axes = fig.gca()
 
-    ax.imshow(exposure)
+    ax.imshow(image_array, cmap=st.session_state.get("colormap", "viridis"))
 
-    if fibre_size is not None:
+    centre: tuple[float, float] = (image_array.shape[0] / 2, image_array.shape[1] / 2)
+
+    if fibre_size_pixels is not None:
         fibre = plt.Circle(
-            (image_size // 2, image_size // 2),
-            radius=((fibre_size / 2) / detector.pixel_size).si.value,
+            centre,
+            radius=(fibre_size_pixels / 2),
             color="red",
             fill=False,
             label="Science fibre",
         )
         ax.add_artist(fibre)
 
+    cenx: float
+    ceny: float
     cenx, ceny = compute_centroid(
-        image=exposure,
-        ROI_size=centroid_ROI,
+        image=image_array,
+        ROI_size=centroid_ROI_pixels,
     )
 
     ax.plot(
@@ -547,12 +566,15 @@ def simulate_image(
         label=f"Computed centroid: ({cenx:.2f}, {ceny:.2f})",
     )
 
+    xs: NDArray
+    ys: NDArray
     xs, ys = square_coordinates(
-        w=centroid_ROI,
+        w=centroid_ROI_pixels,
     )
+
     ax.plot(
-        image_size / 2 + xs,
-        image_size / 2 + ys,
+        xs + centre[0],
+        ys + centre[1],
         ls="--",
         color="w",
         alpha=0.5,
@@ -560,25 +582,118 @@ def simulate_image(
     )
 
     ax.plot(
-        image_size / 2,
-        image_size / 2,
+        centre[0],
+        centre[1],
         lw=0,
         marker="x",
         markersize=15,
         color="blue",
-        label=f"True centroid: ({image_size / 2}, {image_size / 2})",
+        label=f"True centroid: ({centre[0]:.3g}, {centre[1]:.3g})",
     )
 
     ax.legend(frameon=True, loc="lower center", fontsize=12)
-    ax.set_title(
-        "Simulated guiding image\n"
-        f"Seeing FWHM = {seeing_fwhm:.2g}, "
-        f"V={magnitude.value:.3g} Blackbody of T={blackbody_temperature:.4g}\n"
-        f"{exposure_time:.3g} exposure on {detector.name} detector",
-        size=17,
-    )
+    # ax.set_title("Simulated guiding image", size=17)
     ax.set_xticks([])
     ax.set_yticks([])
+
+    return fig
+
+
+def plot_image_plotly(
+    image_array: NDArray,
+    centroid_ROI_pixels: int = 30,
+    fibre_size_pixels: float | None = None,
+) -> go.Figure:
+
+    fig: go.Figure = px.imshow(
+        image_array,
+        color_continuous_scale=st.session_state.get("colormap", "viridis"),
+    )
+
+    centre: tuple[float, float] = (image_array.shape[0] / 2, image_array.shape[1] / 2)
+
+    # Add the ROI square
+    half_roi: float = centroid_ROI_pixels / 2
+    fig.add_shape(
+        type="rect",
+        x0=centre[0] - half_roi,
+        y0=centre[1] - half_roi,
+        x1=centre[0] + half_roi,
+        y1=centre[1] + half_roi,
+        line={"color": "white", "dash": "dash", "width": 3},
+        opacity=0.5,
+        name="ROI for centroid computation",
+        showlegend=True,
+    )
+
+    # Add the science fibre circle
+    if fibre_size_pixels is not None:
+        fibre_radius: float = fibre_size_pixels / 2
+        fig.add_shape(
+            type="circle",
+            xref="x",
+            yref="y",
+            x0=centre[0] - fibre_radius,
+            y0=centre[1] - fibre_radius,
+            x1=centre[0] + fibre_radius,
+            y1=centre[1] + fibre_radius,
+            line={"color": "red", "width": 2},
+            name="Science fibre",
+            showlegend=True,
+        )
+
+    # Add the computed centroid
+    cenx: float
+    ceny: float
+    cenx, ceny = compute_centroid(
+        image=image_array,
+        ROI_size=centroid_ROI_pixels,
+    )
+
+    fig.add_trace(
+        go.Scatter(
+            x=cenx,
+            y=ceny,
+            mode="markers",
+            marker={"color": "red", "size": 12, "symbol": "circle"},
+            name=f"Computed centroid: ({cenx:.2f}, {ceny:.2f})",
+            hovertemplate="Computed centroid<br>x: %{x:.2f}<br>y: %{y:.2f}<extra></extra>",
+        )
+    )
+
+    # Add the true centroid
+    fig.add_trace(
+        go.Scatter(
+            x=[centre[0]],
+            y=[centre[1]],
+            mode="markers",
+            marker={
+                "color": "black",
+                "size": 24,
+                "symbol": "x-thin",
+                "line": {"color": "black", "width": 3},
+            },
+            name=f"True centroid: ({centre[0]:.3g}, {centre[1]:.3g})",
+            hovertemplate="True centroid<br>x: %{x:.3g}<br>y: %{y:.3g}<extra></extra>",
+        )
+    )
+
+    fig.update_layout(
+        coloraxis_showscale=True,
+        legend={
+            "orientation": "v",
+            "yanchor": "bottom",
+            "y": 0.025,
+            "xanchor": "center",
+            "x": 0.5,
+            "bgcolor": "rgba(255, 255, 255, 0.5)",
+            "font": {"color": "black", "size": 14},
+        },
+        xaxis={"showticklabels": False, "ticks": ""},
+        yaxis={"showticklabels": False, "ticks": ""},
+        # xaxis_title="X [mm]",
+        # yaxis_title="Y [mm]",
+    )
 
     return fig
 
@@ -794,9 +909,17 @@ with settings_column:
                         )
                     ).to(u.arcsec / u.um)
 
+                    detector_pixel_size: ScalarQuantity = st.session_state.get(
+                        "detector", CMOS_DETECTORS[DEFAULT_DETECTOR]
+                    ).pixel_size.to(u.um)
+
+                    detector_plate_scale: ScalarQuantity = (
+                        st.session_state["guide_plate_scale"] * detector_pixel_size
+                    ).to(u.arcsec)
+
                     st.metric(
                         "Guide plate scale",
-                        value=f'{st.session_state["guide_plate_scale"].value:.3g}"/um',
+                        value=f'{detector_plate_scale.value:.3g}"/pix',
                     )
 
             st_quantity_input(
@@ -844,32 +967,39 @@ with settings_column:
 
         if st.session_state.get("detector_preset", "Custom") != "Custom":
             try:
-                detector: Detector = CMOS_DETECTORS[st.session_state["detector_preset"]]
+                st.session_state["detector"]: Detector = CMOS_DETECTORS[
+                    st.session_state["detector_preset"]
+                ]
             except KeyError:
                 st.error(
                     f"Detector {st.session_state['detector_preset']} not found in DETECTORS."
                 )
-                detector: Detector = CMOS_DETECTORS[DEFAULT_DETECTOR]
-
-            st.session_state["detector"] = detector
+                st.session_state["detector"]: Detector = CMOS_DETECTORS[
+                    DEFAULT_DETECTOR
+                ]
 
             subcols = cycle(st.columns(5))
             with next(subcols):
-                st.metric("Pixel Size", value=f"{detector.pixel_size.to(u.um):.3g}")
+                st.metric(
+                    "Pixel Size",
+                    value=f"{st.session_state['detector'].pixel_size.to(u.um):.3g}",
+                )
             with next(subcols):
-                st.metric("Gain", value=f"{detector.gain.value:.2g}")
+                st.metric(
+                    "Gain", value=f"{st.session_state['detector'].gain.value:.2g}"
+                )
             with next(subcols):
                 st.metric(
                     "Dark Noise",
-                    value=f"{detector.dark_noise.to(u.electron / u.s).value:.3g}e$^-$/s",
+                    value=f"{st.session_state['detector'].dark_noise.to(u.electron / u.s).value:.3g}e$^-$/s",
                 )
             with next(subcols):
                 st.metric(
                     "Read Noise",
-                    value=f"{detector.read_noise.to(u.electron).value:.3g}e$^-$",
+                    value=f"{st.session_state['detector'].read_noise.to(u.electron).value:.3g}e$^-$",
                 )
             with next(subcols):
-                if isinstance(detector.QE, (str, Path)):
+                if isinstance(st.session_state["detector"].QE, (str, Path)):
                     st.metric("Quantum Efficiency", "From file")
 
                     with st.popover("Show QE Curve"):
@@ -877,7 +1007,7 @@ with settings_column:
 
                         wavelengths: ArrayQuantity = np.linspace(380, 950, 30) * u.nm
                         QE: NDArray[np.floating] = detector_QE(
-                            detector.QE, wavelengths=wavelengths
+                            st.session_state["detector"].QE, wavelengths=wavelengths
                         )
 
                         fig: go.Figure = go.Figure()
@@ -890,7 +1020,7 @@ with settings_column:
                         )
 
                         fig.update_layout(
-                            title=f"{detector.name}",
+                            title=f"{st.session_state['detector'].name}",
                             xaxis_title="Wavelength (nm)",
                             yaxis_title="Quantum Efficiency",
                         )
@@ -898,7 +1028,9 @@ with settings_column:
                         st.plotly_chart(fig)
 
                 else:
-                    st.metric("Quantum Efficiency", value=f"{detector.QE}")
+                    st.metric(
+                        "Quantum Efficiency", value=f"{st.session_state['detector'].QE}"
+                    )
 
         else:
             if "detector" not in st.session_state:
@@ -986,7 +1118,7 @@ with settings_column:
                     st.warning("Not implemented yet! Using flat QE of 0.8 for now.")
                     custom_qe = 0.8
 
-            detector: Detector = Detector(
+            st.session_state["detector"]: Detector = Detector(
                 name=custom_detector_name,
                 pixel_size=custom_pixel_size * u.micron,
                 gain=custom_gain * (1 / u.photon),
@@ -1040,8 +1172,23 @@ with settings_column:
         if not st.session_state.get("show_fibre_overlay", False):
             st.session_state["fibre_size"] = None
 
+        if st.session_state.get("fibre_size", None) is not None:
+            fibre_size_pixels: float = (
+                st.session_state["fibre_size"] / st.session_state["detector"].pixel_size
+            ).si.value
+        else:
+            fibre_size_pixels = None
 
-fig: plt.Figure = simulate_image(
+        with st.container(horizontal_alignment="center"):
+            st.segmented_control(
+                "Plot type",
+                ["Matplotlib", "Plotly"],
+                default="Plotly",
+                key="plot_type",
+            )
+
+
+image_array: NDArray = simulate_image(
     magnitude=st.session_state["stellar_magnitude"],
     blackbody_temperature=st.session_state["stellar_temperature"],
     seeing_fwhm=st.session_state["seeing_fwhm"],
@@ -1053,12 +1200,38 @@ fig: plt.Figure = simulate_image(
     telescope_num_mirrors=st.session_state["telescope_num_mirrors"],
     guide_focal_ratio=st.session_state["guide_focal_ratio"],
     guiding_split=st.session_state["guiding_split"],
-    detector=detector,
+    detector=st.session_state["detector"],
     image_size=st.session_state["image_size"],
-    centroid_ROI=st.session_state["centroid_ROI"],
-    fibre_size=st.session_state.get("fibre_size", None),
 )
 
+if st.session_state["plot_type"] == "Matplotlib":
+    fig: plt.Figure = plot_image_mpl(
+        image_array=image_array,
+        centroid_ROI_pixels=st.session_state["centroid_ROI"],
+        fibre_size_pixels=fibre_size_pixels,
+    )
+    colormaps: list[str] = plt.colormaps()
 
-with output_column:
-    st.pyplot(fig)
+    with output_column, st.skeleton(height=800):
+        st.pyplot(fig)
+
+elif st.session_state["plot_type"] == "Plotly":
+    fig: go.Figure = plot_image_plotly(
+        image_array=image_array,
+        centroid_ROI_pixels=st.session_state["centroid_ROI"],
+        fibre_size_pixels=fibre_size_pixels,
+    )
+    colormaps: list[str] = px.colors.named_colorscales()
+
+    with output_column, st.skeleton(height=800):
+        st.plotly_chart(fig, height=800)
+
+
+with output_column, st.container(horizontal_alignment="center"):
+    colormap: str = st.selectbox(
+        "Select colormap",
+        options=colormaps,
+        index=colormaps.index("viridis") if "viridis" in colormaps else 0,
+        width=300,
+        key="colormap",
+    )
