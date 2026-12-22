@@ -1,30 +1,33 @@
 # Curved Air
 
-A repository of code largely developed during my PhD, applicable to several areas of optical design tasks.
+This package started with code I developed during my PhD, which was applicable to several areas of optical design tasks. Since then I have extended this to lots of different areas. Basically, every time I came across a problem that needed solving in my optical design or analysis work, I would build upon existing functionality here and create new tools to solve the problem, or future, similar problems. The code is (perhaps unsurprisingly) not necessarily optimised for speed or efficiency, but it is designed to be easy to read and understand, and to be easily generalised and extended to new problems.
 
-Contains code for optimisation of compound prisms (in particular for development of atmospheric dispersion correctors [ADCs]); narrowing down the options for the main parameters of an echelle spectrograph; numerical simulation of Fabry-Pérot etalons, computing PSFs from telescope pupil geometries, etc.
+As a few examples, the repository contains code for optimisation of compound prisms (in particular for development of atmospheric dispersion correctors [ADCs]); for optimising the top-level parameters of an echelle spectrograph; for numerical simulation of Fabry-Pérot etalons, for computing PSFs from telescope pupil geometries, and for downselecting optical material catalogues based on design requirements.
+
+Throughout this repository I have used [AstroPy](https://www.astropy.org/) `units` to manage physical quantities. Most functions should also accept regular floats or integers but in this case will assume a default unit (and inform the user about this assumption).
 
 
 ## Installation
 
-I recommend using [`uv`](https://astral.sh/uv) to manage Python packages, dependencies and virtual environments. To run code in this repository with `uv`:
+I recommend using [`uv`](https://astral.sh/uv) to manage Python packages, dependencies and virtual environments. Using `uv` you can run code in this repository without first setting up a virtual environment. First, clone the repository:
 
 ```bash
 git clone https://github.com/pemberj/curved_air
 ```
 
-And simply:
+Then navigate into the repository directory and simply use `uv` to run one of the example scripts, for example:
 
 ```bash
 uv run ./example_scripts/spectrographs/simple_echelle.py
 ```
 
-`uv` will pull and install all the relevant dependencies into a virtual environment and run the code.
+`uv` will automatically download and install all the relevant dependencies into a virtual environment within the respository's directory and run the code.
 
 
-## Using `curved_air` objects to model an echelle spectrograph
+## Example: using `curved_air` to model an echelle spectrograph
 
-Throughout this repository I have used [AstroPy](https://www.astropy.org/) `units` to manage physical quantities. Most functions should also accept regular floats or integers but will assume a default unit (and inform the user about this assumption).
+This was the original purpose of the first parts of this package. The functionality here is not meant for fine-detail optical design, but rather a very fast way to explore the top-level parameter space for the design of echelle spectrographs. You can quickly see the first-order optical properties for a given choice of components (echelle grating, cross-disperser, camera focal length, detector, etc.). The underlying calculations are essentially chief-ray-only paraxial raytracing, and so no optical aberrations are even considered. This is not meant to take the place of any true optical design software, but rather to allow rapid exploration of the design space before proceeding further in the design process.
+
 
 ```python
 import numpy as np
@@ -97,11 +100,11 @@ Spectral resolution @ 600 nm:      64,273
 
 ![](./example_scripts/spectrographs/simple_echelle.svg)
 
-## Streamlit web-app
+## Streamlit web-apps
 
-Also included here are various web-app frontends for the underlying code. I host the web-app on my [website](https://www.jakepember.com) and on its own subdomain at [curvedair.jakepember.com](https://curvedair.jakepember.com).
+Also included here are various web-app frontends for the underlying code. I host the full suite of web-apps on [my own website](https://www.jakepember.com) as well as on a dedicated subdomain at [curvedair.jakepember.com](https://curvedair.jakepember.com).
 
-To run this web-app yourself locally, run
+To run the web-apps yourself locally, you can run:
 
 ```bash
 uv run ./src/curved_air/webapp/app.py
